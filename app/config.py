@@ -25,3 +25,11 @@ EMBEDDING_MAX_TOKENS = 512              # límite del modelo e5-small
 CHUNK_TOKENS = _int("CHUNK_TOKENS", 400)
 CHUNK_OVERLAP = _int("CHUNK_OVERLAP", 60)
 RAG_TOP_K = _int("RAG_TOP_K", 4)
+
+# Base vectorial (decisión 8)
+QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
+QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "corpus")
+
+# Umbral de relevancia: si el mejor fragmento puntúa por debajo, no hay evidencia.
+# Calibrado con eval/dev/calibration_queries.json (ver scripts/calibrate_threshold.py).
+RAG_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0") or 0)

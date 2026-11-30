@@ -1,0 +1,41 @@
+{
+  "_nota": "Preguntas de DESARROLLO para calibrar el umbral de relevancia. NO forman parte del conjunto de evaluación ni de las 10 de comparación, y esas no deben repetirlas ni reformularlas.",
+  "en_dominio": [
+    "¿Qué es un indicador de nivel de servicio (SLI)?",
+    "¿Qué significa el presupuesto de errores en SRE?",
+    "¿Qué información debe incluir un análisis de impacto al negocio (BIA)?",
+    "¿Cuál es la diferencia entre RTO y RPO?",
+    "¿Qué componentes lógicos tiene una arquitectura Zero Trust?",
+    "¿Qué son los autenticadores multifactor según NIST?",
+    "¿Cuáles son los modelos de servicio de la computación en la nube?",
+    "¿Qué es un registro de decisiones de arquitectura?",
+    "¿Para qué sirve el encabezado traceparent?",
+    "¿Cuáles son las fases del ciclo FinOps?",
+    "¿Qué es un fallo bizantino?",
+    "¿Qué establece el teorema CAP?",
+    "¿Cómo distribuye Google la carga entre servidores de un datacenter?",
+    "¿Cuáles son las cuatro señales doradas del monitoreo?",
+    "¿Qué mejoras introduce TLS 1.3 frente a TLS 1.2?",
+    "¿Qué es un diagrama de despliegue en el modelo C4?"
+  ],
+  "dominio_sin_evidencia": [
+    "¿Cómo se define un módulo reutilizable en Terraform?",
+    "¿Qué es un switch de capa 3?",
+    "¿Cómo se configura una VLAN en un equipo Cisco?",
+    "¿Qué nivel de RAID ofrece paridad distribuida?",
+    "¿Para qué sirve Ansible en la gestión de configuración?",
+    "¿Qué es un hipervisor de tipo 1?"
+  ],
+  "fuera_de_dominio": [
+    "¿Cuál es la receta de la bandeja paisa?",
+    "¿Quién ganó el mundial de fútbol de 2022?",
+    "¿Cuál es la capital de Australia?",
+    "Recomiéndame una película de terror",
+    "¿Cómo ocurre la fotosíntesis en las plantas?",
+    "¿Cómo se prepara un pastel de chocolate?",
+    "¿Qué dice la teoría de la evolución de Darwin?",
+    "¿Cuántos huesos tiene el cuerpo humano?",
+    "¿Cómo se conjuga el verbo haber en pretérito?",
+    "¿Cuál es el planeta más grande del sistema solar?"
+  ]
+}

@@ -1,0 +1,14 @@
+# Servicios del agente. En F1 solo existe la base vectorial;
+# el contenedor del agente/bot se agrega en F6.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    restart: unless-stopped
+    ports:
+      # Solo accesible desde este equipo (127.0.0.1), nunca desde internet.
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+volumes:
+  qdrant_storage:
