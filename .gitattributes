@@ -5,6 +5,10 @@
 *.ps1 text eol=crlf
 *.bat text eol=crlf
 
+# El corpus se guarda byte a byte (sin normalizar finales de línea)
+# para que las huellas SHA-256 de data/sources.lock.json sigan siendo válidas.
+data/corpus/** -text
+
 # Binarios
 *.pdf binary
 *.png binary

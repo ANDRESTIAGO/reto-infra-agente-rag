@@ -13,6 +13,9 @@ venv/
 .mypy_cache/
 .ruff_cache/
 
+# ── Corpus con licencia restrictiva: se descarga con scripts/download_corpus.py
+data/corpus/restricted/
+
 # ── Estado local generado (se reconstruye) ───────────────────
 qdrant_storage/
 data/index/
