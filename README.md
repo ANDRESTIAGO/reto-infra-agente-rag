@@ -40,6 +40,23 @@ El diagrama completo se añadirá en `docs/`.
 2. Copiar `.env.example` a `.env` y completar los valores.
 3. `docker compose up -d`
 
+## Corpus e ingesta (RAG)
+
+Fuentes públicas verificables, listadas con licencia y huella SHA-256 en [`data/SOURCES.md`](data/SOURCES.md).
+
+```bash
+python -m venv .venv && .venv/Scripts/activate        # Windows (Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+python scripts/download_corpus.py            # descarga lo que falte (incluida la fuente no versionada)
+python scripts/download_corpus.py --verify   # comprueba las huellas
+python -m app.rag.ingest                     # extrae y fragmenta -> data/index/chunks.jsonl
+pytest                                       # pruebas
+```
+
+- **PDF:** se cita por **página del PDF** (1 = primera hoja del archivo). Las páginas de índice se descartan.
+- **HTML:** se cita por **sección** (títulos h1–h3). Los RFC en texto plano se citan por página y sección.
+- **Fragmentos:** ~400 tokens con ~60 de solapamiento, contados con el tokenizador de e5-small; nunca cruzan páginas ni secciones (máximo del modelo: 512).
+
 ## Separación entre datos de entrenamiento y evaluación
 
 > Se completará en las fases F2 y F7. Procedimiento previsto: el conjunto de evaluación se escribe y congela primero (commit + tag + hash); el banco de ejemplos se escribe después y se verifica con un script anti-fuga (coincidencia exacta, trigramas y similitud de embeddings) más revisión manual.
