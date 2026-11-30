@@ -1,0 +1,19 @@
+# Dependencias del agente (Python 3.11). Versiones fijadas el 2026-11-30.
+# Se amplía por fases: anthropic (F4), python-telegram-bot (F5).
+
+# ── Ingesta del corpus (F1) ──────────────────────────────────
+pymupdf==2.2              # texto de PDF con número de página
+beautifulsoup4==4.15.0    # texto de HTML con sección (h2/h3)
+lxml==6.2.1               # parser HTML rápido para BeautifulSoup
+
+# ── Embeddings y base vectorial (F1) ─────────────────────────
+sentence-transformers==6.3.0   # modelo intfloat/multilingual-e5-small
+transformers==5.24.1           # tokenizador (conteo exacto de tokens)
+# En Linux/Docker instalar torch desde el índice CPU para evitar librerías CUDA:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+qdrant-client==1.20.0          # cliente de Qdrant (servidor qdrant/qdrant:v1.20.2)
+
+# ── Utilidades y pruebas ─────────────────────────────────────
+python-dotenv==1.2.4
+pytest==9.2.0
