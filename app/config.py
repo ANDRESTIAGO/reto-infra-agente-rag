@@ -31,5 +31,8 @@ QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
 QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "corpus")
 
 # Umbral de relevancia: si el mejor fragmento puntúa por debajo, no hay evidencia.
-# Calibrado con eval/dev/calibration_queries.json (ver scripts/calibrate_threshold.py).
-RAG_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0") or 0)
+# Calibrado con eval/dev/calibration_queries.json (ver scripts/calibrate_threshold.py):
+# 0.76 acepta el 100 % de las preguntas válidas de desarrollo. Es una guarda gruesa:
+# lo ajeno al curso lo filtra antes la lógica de decisión, y lo "sin evidencia",
+# la instrucción de responder solo con los fragmentos.
+RAG_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.76") or 0.76)
