@@ -59,7 +59,23 @@ pytest                                       # pruebas
 
 ## Separación entre datos de entrenamiento y evaluación
 
-> Se completará en las fases F2 y F7. Procedimiento previsto: el conjunto de evaluación se escribe y congela primero (commit + tag + hash); el banco de ejemplos se escribe después y se verifica con un script anti-fuga (coincidencia exacta, trigramas y similitud de embeddings) más revisión manual.
+**Paso 1 — Congelamiento (hecho el 2026-11-30).** El conjunto de evaluación, las 10 preguntas de comparación y los
+criterios de medición se escribieron **antes** de medir y **antes** del banco de ejemplos, y se congelaron en el
+commit `7ba9ad3` con el tag **`eval-freeze-v1`**. Huellas SHA-256 del contenido congelado:
+
+```text
+50975290456c21b83e55a0b925a527ae9e5b218059b1110d95622b7f8acab857  eval/questions.json
+3b369db37a48014b2ecd87bc353782eae9ecbd8e53ea9b8779803119e74964d9  eval/comparison_questions.json
+71ca363d72b0d563f83dc703b04be528986a57c07be7364654b528ddae52809f  eval/README.md
+```
+
+Verificación: `python scripts/freeze_hashes.py --check` (calcula las huellas desde git, no desde la copia local).
+
+**Paso 2 — Banco de ejemplos (fase F7, pendiente).** Se escribirá después, sin pasar las preguntas de evaluación a
+ningún LLM, y se verificará con un script anti-fuga (coincidencia exacta normalizada, trigramas y similitud de
+embeddings) más revisión manual de los casos más parecidos.
+
+Las preguntas de `eval/dev/` solo se usaron para calibrar el umbral de relevancia y no forman parte de la evaluación.
 
 ## Seguridad
 

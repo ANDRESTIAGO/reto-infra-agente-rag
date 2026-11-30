@@ -14,6 +14,9 @@ from app.rag import embeddings, store
 class Hit:
     score: float
     chunk_id: str
+    doc_id: str
+    page: int | None
+    section: str | None
     citation: str      # "Título — p. 12" o "Título — § Sección"
     text: str
     url: str
@@ -23,7 +26,8 @@ def retrieve(question: str, k: int = config.RAG_TOP_K) -> list[Hit]:
     vector = embeddings.embed_query(question)
     hits = []
     for score, p in store.search(store.client(), vector, k):
-        hits.append(Hit(score, p["chunk_id"], f"{p['title']} — {p['locator']}", p["text"], p["url"]))
+        hits.append(Hit(score, p["chunk_id"], p["doc_id"], p.get("page"), p.get("section"),
+                        f"{p['title']} — {p['locator']}", p["text"], p["url"]))
     return hits
 
 
