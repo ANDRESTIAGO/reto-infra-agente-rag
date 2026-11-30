@@ -1,0 +1,30 @@
+# ── Secretos: NUNCA se versionan ─────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Estado local generado (se reconstruye) ───────────────────
+qdrant_storage/
+data/index/
+.cache/
+models_cache/
+
+# Trazas crudas (pueden contener mensajes de usuarios).
+# Las trazas del entregable se exportan anonimizadas a docs/.
+traces/*.jsonl
+
+# ── Editor / sistema operativo ───────────────────────────────
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
