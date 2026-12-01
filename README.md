@@ -40,6 +40,9 @@ El diagrama completo se añadirá en `docs/`.
 2. Copiar `.env.example` a `.env` y completar los valores.
 3. `docker compose up -d`
 
+Para encender y apagar todo en el equipo local (y no consumir recursos ni dinero),
+ver [OPERACION.md](OPERACION.md).
+
 ## Corpus e ingesta (RAG)
 
 Fuentes públicas verificables, listadas con licencia y huella SHA-256 en [`data/SOURCES.md`](data/SOURCES.md).
