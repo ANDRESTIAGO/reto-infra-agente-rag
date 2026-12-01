@@ -57,6 +57,23 @@ pytest                                       # pruebas
 - **HTML:** se cita por **sección** (títulos h1–h3). Los RFC en texto plano se citan por página y sección.
 - **Fragmentos:** ~400 tokens con ~60 de solapamiento, contados con el tokenizador de e5-small; nunca cruzan páginas ni secciones (máximo del modelo: 512).
 
+## Herramienta propia: calculadora de disponibilidad y SLA
+
+`app/tools/sla.py` — sin dependencias externas, aritmética con `Decimal`.
+
+| Operación | Fórmula |
+|---|---|
+| `downtime_permitido` | caída = (1 − A) × duración del periodo |
+| `disponibilidad_lograda` | A = 1 − caída / duración (y si cumple un SLA objetivo) |
+| `serie` | A = A1 × A2 × … × An |
+| `paralelo` | A = 1 − (1 − A1)(1 − A2)…(1 − An) |
+| `desde_mttf_mttr` | A = MTTF / (MTTF + MTTR) |
+
+Convenciones: **mes = 730 h** (año/12, como en el curso; se admite un mes de 28–31 días), año = 8 760 h.
+Valida entradas (porcentaje o fracción, rangos, NaN, unidades, periodos, listas vacías, máximo 50 componentes,
+caída mayor que el periodo) y devuelve errores en español. `sla.ejecutar(...)` es el punto de entrada del agente y nunca
+lanza excepciones. Pruebas: `pytest tests/test_sla.py` (valores verificados contra las diapositivas, el SRE Book y AWS).
+
 ## Separación entre datos de entrenamiento y evaluación
 
 **Paso 1 — Congelamiento (hecho el 2026-11-30).** El conjunto de evaluación, las 10 preguntas de comparación y los
