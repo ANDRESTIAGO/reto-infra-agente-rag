@@ -36,3 +36,18 @@ QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "corpus")
 # lo ajeno al curso lo filtra antes la lógica de decisión, y lo "sin evidencia",
 # la instrucción de responder solo con los fragmentos.
 RAG_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.76") or 0.76)
+
+# Modelo por API (decisión 5): clasifica (respaldo) y redacta
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5")
+LLM_EFFORT = os.getenv("LLM_EFFORT", "low")          # low | medium | high
+# Incluye los tokens de razonamiento del modelo: con 2048 una respuesta se cortó (stop_reason=max_tokens).
+LLM_MAX_TOKENS = _int("LLM_MAX_TOKENS", 4096)
+CLASSIFIER_MIN_CONFIDENCE = float(os.getenv("CLASSIFIER_MIN_CONFIDENCE", "0.6") or 0.6)
+
+# Few-shot dinámico (Ruta 2): classification | similarity | off
+FEWSHOT_MODE = os.getenv("FEWSHOT_MODE", "classification").strip().lower()
+FEWSHOT_K = _int("FEWSHOT_K", 3)
+BANK_DIR = DATA_DIR / "bank"
+
+# Trazas
+TRACES_DIR = Path(os.getenv("TRACES_DIR", "").strip() or ROOT / "traces")

@@ -74,6 +74,23 @@ Valida entradas (porcentaje o fracción, rangos, NaN, unidades, periodos, listas
 caída mayor que el periodo) y devuelve errores en español. `sla.ejecutar(...)` es el punto de entrada del agente y nunca
 lanza excepciones. Pruebas: `pytest tests/test_sla.py` (valores verificados contra las diapositivas, el SRE Book y AWS).
 
+## Lógica de decisión (escrita desde cero)
+
+`app/agent/` — no usa agentes prefabricados (ni LangChain ni LangGraph).
+
+1. **Reglas propias** (`decision.py`): R1 saludo corto o pregunta sobre el bot → respuesta directa;
+   R2 porcentaje + verbo de cálculo (o MTTF/MTTR) → herramienta.
+2. **Clasificador de respaldo**: Claude Haiku 5.5 con salida JSON restringida a 6 tipos + confianza + parámetros.
+3. **Respaldo por palabras clave** si la API falla o la confianza es < 0,6; **RAG por defecto** ante la duda.
+4. **Tabla de política**: definición/comparación/procedimiento → RAG · cálculo → herramienta ·
+   saludo → directa · fuera de dominio → rechazo.
+5. **Guardas**: sin evidencia (umbral 0,76) → respuesta fija; datos de cálculo faltantes → se piden; nunca se inventan.
+6. **Redacción** (`generator.py`, `prompts.py`): instrucciones del tipo + ejemplos del banco (few-shot, F7–F8) +
+   fragmentos con su etiqueta de cita o resultado de la calculadora.
+7. **Trazas** (`app/tracing/trace.py`): una línea JSONL por consulta en `traces/` (ignorado por Git).
+
+Prueba local: `python -m app.agent.core "¿Qué es un SLO?"` · pruebas sin API: `pytest tests/test_agent.py`.
+
 ## Separación entre datos de entrenamiento y evaluación
 
 **Paso 1 — Congelamiento (hecho el 2026-11-30).** El conjunto de evaluación, las 10 preguntas de comparación y los
