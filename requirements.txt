@@ -1,8 +1,11 @@
 # Dependencias del agente (Python 3.11). Versiones fijadas el 2026-11-30.
-# Se amplía por fases: python-telegram-bot (F5).
 
 # ── Modelo por API (F4) ──────────────────────────────────────
 anthropic==2.15.0         # SDK oficial: Claude Haiku 5.5
+
+# ── Canal: Telegram con long polling (F5) ────────────────────
+python-telegram-bot==22.8
+httpx==0.28.1             # versión que exige python-telegram-bot 22.8
 
 # ── Ingesta del corpus (F1) ──────────────────────────────────
 pymupdf==2.2              # texto de PDF con número de página
