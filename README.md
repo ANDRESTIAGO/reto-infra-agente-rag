@@ -245,7 +245,7 @@ python -m eval.compare_fewshot tabla      # tras llenar calificacion_manual.csv
 |---|---|
 | Repositorio con `.env.example` y sin secretos | este repositorio · [Seguridad](#seguridad) |
 | README reproducible + declaración de separación | [Puesta en marcha](#puesta-en-marcha) · [Separación](#separación-entre-datos-de-entrenamiento-y-evaluación) |
-| Diagrama de arquitectura | [docs/arquitectura.md](docs/arquitectura.md) |
+| Diagrama de arquitectura | [docs/arquitectura.md](docs/arquitectura.md) (Mermaid) · [docs/diagrama_arquitectura.png](docs/diagrama_arquitectura.png) |
 | Corpus del RAG y lista de fuentes | `data/corpus/` · [data/SOURCES.md](data/SOURCES.md) |
 | Evaluación de 20 preguntas + tabla hits@k (k = 4) | `eval/questions.json` · [retrieval_report.md](eval/results/retrieval_report.md): **19/20** |
 | Trazas de ≥ 10 conversaciones con una decisión incorrecta corregida | [docs/trazas/](docs/trazas/README.md) (17 conversaciones) |

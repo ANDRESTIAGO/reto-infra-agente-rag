@@ -1,7 +1,10 @@
 # Arquitectura del agente
 
 Tres vistas: **componentes** (qué hay y cómo se conecta), **recorrido de una consulta** (la lógica de decisión) y
-**despliegue** (dónde corre). Los diagramas están en Mermaid, que GitHub dibuja directamente.
+**despliegue** (dónde corre). Los diagramas están en Mermaid, que GitHub dibuja directamente. Versión en imagen
+(para imprimir o si el visor no dibuja Mermaid): [`diagrama_arquitectura.png`](diagrama_arquitectura.png).
+
+![Diagrama de arquitectura y despliegue](diagrama_arquitectura.png)
 
 ## 1. Componentes
 
@@ -103,7 +106,7 @@ flowchart LR
     subgraph DEV["Equipo del estudiante (Windows 11)"]
         CODE[Código + pruebas] -->|git push| GH
     end
-    GH[("GitHub<br/>repositorio privado")] -->|git pull con<br/>deploy key de solo lectura| VPS
+    GH[("GitHub<br/>repositorio público")] -->|git pull con<br/>deploy key de solo lectura| VPS
     subgraph VPS["AWS Lightsail · us-east-1 · Ubuntu 24.04 · 2 vCPU / 4 GB · swap 2 GB"]
         DC[docker compose up -d --build] --> C1[agente<br/>restart: unless-stopped]
         DC --> C2[qdrant 1.20.2<br/>127.0.0.1:6333]
