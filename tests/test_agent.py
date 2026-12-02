@@ -124,3 +124,23 @@ def test_fallo_al_guardar_traza_no_bloquea_la_respuesta(monkeypatch, caplog):
                        fewshot_mode="off", guardar_traza=True)
     assert r.texto.startswith("respuesta redactada")
     assert "No se pudo guardar la traza" in caplog.text
+
+
+# ── Few-shot en el ciclo completo ────────────────────────────────────────────
+def test_traza_registra_ejemplos_por_tipo_y_tema():
+    llm = FakeLLM(clasif("definicion"))
+    r = core.responder("¿Qué es la elasticidad en la nube?", llm=llm, recuperar=lambda q: [FakeHit(0.85)],
+                       fewshot_mode="classification", guardar_traza=False)
+    fs = r.traza.fewshot
+    assert fs["modo"] == "classification" and fs["criterio"] == "clasificacion: tipo + tema"
+    assert fs["temas_detectados"] == ["nube"]
+    assert fs["ejemplos"][0]["id"].startswith("def-") and fs["ejemplos"][0]["coincide_tema"] is True
+
+
+def test_calculo_elige_ejemplos_de_la_misma_operacion():
+    llm = FakeLLM(clasif("calculo", operacion="serie", disponibilidades=["99.9%", "99.5%"]))
+    r = core.responder("Calcula la disponibilidad en serie de 99,9 % y 99,5 %", llm=llm,
+                       recuperar=lambda q: [], fewshot_mode="classification", guardar_traza=False)
+    assert r.traza.herramienta["operacion"] == "serie" and r.traza.herramienta["salida"]["ok"]
+    assert r.traza.fewshot["temas_detectados"] == ["serie"]
+    assert all(e["tema"] == "serie" and e["coincide_tema"] for e in r.traza.fewshot["ejemplos"])

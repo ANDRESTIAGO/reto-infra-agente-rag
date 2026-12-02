@@ -9,7 +9,7 @@ En cada consulta **clasifica la pregunta** con una lógica propia y decide si:
 
 La redacción usa **few-shot dinámico** (Ruta 2): según el tipo de pregunta se seleccionan ejemplos resueltos de un banco versionado y se incluyen en el prompt.
 
-> **Estado:** en construcción (fase F7 — banco de ejemplos). Bot desplegado en AWS Lightsail desde el 2026-12-01.
+> **Estado:** en construcción (fase F8 — selección de ejemplos y comparación). Bot desplegado en AWS Lightsail desde el 2026-12-01.
 
 ## Arquitectura (resumen)
 
@@ -95,7 +95,8 @@ lanza excepciones. Pruebas: `pytest tests/test_sla.py` (valores verificados cont
 4. **Tabla de política**: definición/comparación/procedimiento → RAG · cálculo → herramienta ·
    saludo → directa · fuera de dominio → rechazo.
 5. **Guardas**: sin evidencia (umbral 0,76) → respuesta fija; datos de cálculo faltantes → se piden; nunca se inventan.
-6. **Redacción** (`generator.py`, `prompts.py`): instrucciones del tipo + 3 ejemplos del banco del mismo tipo (few-shot) +
+6. **Redacción** (`generator.py`, `prompts.py`): instrucciones del tipo + 3 ejemplos del banco elegidos por
+   clasificación (ver [Selección de ejemplos](#selección-de-ejemplos-criterio-de-clasificación)) +
    fragmentos con su etiqueta de cita o resultado de la calculadora.
 7. **Trazas** (`app/tracing/trace.py`): una línea JSONL por consulta en `traces/` (ignorado por Git).
 
@@ -162,6 +163,22 @@ separación **no se apoya en la memoria de quien redacta, sino en una verificaci
    coseno máx. 0,9185 (umbral 0,92); los pares más parecidos son cálculos con otros números.
 
 Pruebas: `pytest tests/test_bank.py`.
+
+### Selección de ejemplos (criterio de clasificación)
+
+`app/agent/fewshot.py` — criterio activo por defecto (`FEWSHOT_MODE=classification`, `FEWSHOT_K=3`).
+No usa embeddings: es una regla explícita, distinta de la recuperación del RAG.
+
+1. **Tipo:** solo entran los 20 ejemplos del tipo que decidió la lógica de decisión.
+2. **Tema:** la tabla `TEMAS` (palabras clave escritas a mano, sin tildes) detecta los temas de la pregunta
+   (sre, balanceo, continuidad, zero trust, autenticación, tls…) y se prefieren los ejemplos de esos temas.
+   En **cálculo** el tema es la **operación** que eligió la decisión (`serie`, `paralelo`, `downtime_permitido`…).
+3. **Palabras en común:** desempata por número de palabras de contenido compartidas con la pregunta del ejemplo.
+4. **Rotación reproducible:** si sigue el empate (p. ej. saludos), el orden lo fija un CRC32 de la pregunta:
+   la misma pregunta elige siempre los mismos ejemplos, pero un tipo no usa siempre los mismos tres.
+
+La traza guarda en `fewshot` los temas detectados y, por cada ejemplo elegido, su tema, si coincidió y cuántas
+palabras comparte. Pruebas: `pytest tests/test_fewshot.py`.
 
 ## Seguridad
 

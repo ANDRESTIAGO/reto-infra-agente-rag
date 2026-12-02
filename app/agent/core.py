@@ -79,8 +79,9 @@ def responder(pregunta: str, chat_id=None, llm=None, recuperar=None, fewshot_mod
 
     # 4. REDACTAR (solo si ninguna guarda respondió antes)
     if texto is None:
-        ejemplos = fewshot.seleccionar(decision.tipo, pregunta, modo)
-        traza.fewshot = {"modo": modo, "ejemplos": [e.get("id") for e in ejemplos]}
+        operacion = (traza.herramienta or {}).get("operacion")
+        ejemplos, detalle = fewshot.seleccionar_con_detalle(decision.tipo, pregunta, modo, operacion=operacion)
+        traza.fewshot = {"modo": modo, **detalle}
         gen = generar(llm, pregunta, decision.tipo, ejemplos=ejemplos, **contexto)
         traza.generador = {"modelo": gen.model, "tokens_entrada": gen.input_tokens, "tokens_salida": gen.output_tokens,
                            "latencia_ms": gen.latency_ms, "stop_reason": gen.stop_reason, "error": gen.error}
