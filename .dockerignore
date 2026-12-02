@@ -1,0 +1,20 @@
+# Secretos: nunca dentro de la imagen (llegan en tiempo de ejecución por env_file)
+.env
+.env.*
+
+# Entorno local y artefactos
+.venv/
+.git/
+.pytest_cache/
+**/__pycache__/
+traces/
+data/index/
+qdrant_storage/
+
+# No se necesitan para ejecutar el bot
+tests/
+eval/
+*.md
+!data/SOURCES.md
+.vscode/
+.idea/

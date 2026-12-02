@@ -34,11 +34,18 @@ El diagrama completo se añadirá en `docs/`.
 
 ## Puesta en marcha
 
-> Se completará a medida que avancen las fases.
-
 1. Clonar el repositorio.
-2. Copiar `.env.example` a `.env` y completar los valores.
-3. `docker compose up -d`
+2. Copiar `.env.example` a `.env` y completar `TELEGRAM_BOT_TOKEN` y `ANTHROPIC_API_KEY`
+   (Compose sobrescribe `QDRANT_URL` y `TRACES_DIR` para la red interna).
+3. Obtener la fuente no redistribuible (`data/corpus/restricted/`, no está en Git):
+   copiar el archivo exacto desde el equipo donde se descargó (p. ej. con `scp`), o descargarlo con
+   `python3 scripts/download_corpus.py`. En el segundo caso, `git diff data/sources.lock.json` debe
+   quedar vacío; si cambia la huella, la página cambió desde la evaluación y hay que declararlo.
+4. Construir y levantar: `docker compose up -d --build`
+   (imagen `python:3.11-slim`, PyTorch solo CPU y el modelo e5 incluido; el bot no publica puertos).
+5. Construir el índice una vez (Qdrant encendido):
+   `docker compose run --rm agente sh -c "python -m app.rag.ingest && python -m app.rag.index"`
+6. Ver el registro: `docker compose logs -f agente` y escribir `/start` al bot.
 
 Para encender y apagar todo en el equipo local (y no consumir recursos ni dinero),
 ver [OPERACION.md](OPERACION.md).

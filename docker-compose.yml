@@ -1,14 +1,43 @@
-# Servicios del agente. En F1 solo existe la base vectorial;
-# el contenedor del agente/bot se agrega en F6.
+# Servicios del agente: base vectorial (Qdrant) + bot de Telegram (agente).
+#
+#   docker compose up -d --build        # levantar todo
+#   docker compose run --rm agente sh -c "python -m app.rag.ingest && python -m app.rag.index"
+#                                       # (re)construir el índice (una vez, con Qdrant arriba)
+#   docker compose logs -f agente       # ver el registro del bot
+#   docker compose stop                 # apagar (conserva el índice)
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"     # rota el registro para no llenar el disco del VPS
+    max-file: "3"
+
 services:
   qdrant:
     image: qdrant/qdrant:v1.20.2
     restart: unless-stopped
     ports:
       # Solo accesible desde este equipo (127.0.0.1), nunca desde internet.
+      # El agente no usa este puerto: llega por la red interna de Compose (qdrant:6333).
       - "127.0.0.1:6333:6333"
     volumes:
       - qdrant_storage:/qdrant/storage
+    logging: *logging
+
+  agente:
+    build: .
+    image: reto-infra-agente:latest
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    env_file: .env                    # secretos: solo en el servidor, nunca en la imagen ni en Git
+    environment:
+      QDRANT_URL: http://qdrant:6333  # nombre del servicio en la red interna
+      TRACES_DIR: /app/traces
+    volumes:
+      - ./traces:/app/traces          # trazas JSONL visibles en el host (evidencia)
+    # Long polling: no publica puertos.
+    logging: *logging
 
 volumes:
   qdrant_storage:

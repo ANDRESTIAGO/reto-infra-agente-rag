@@ -36,22 +36,33 @@ libera la mayor parte de la memoria.
    docker info --format "{{.ServerVersion}}"
    ```
 
-2. **Levantar Qdrant** (conserva el índice guardado en el volumen):
+2. **Levantar Qdrant y el bot**. Hay dos formas; usar **solo una** a la vez.
+
+   **Forma A — todo en Docker (igual que en el VPS, recomendada):**
 
    ```powershell
-   docker compose up -d
+   docker compose up -d --build
    ```
 
-   Comprobar: `docker compose ps` debe mostrar `qdrant` en estado `Up`.
+   Comprobar: `docker compose ps` debe mostrar `qdrant` y `agente` en estado `Up`.
+   El registro del bot se ve con `docker compose logs -f agente` (Ctrl + C deja de mirarlo, no lo apaga).
 
-3. **Arrancar el bot** (deja esta ventana abierta; mientras esté abierta, el bot responde):
+   **Forma B — bot con Python local (para desarrollar):** levantar solo Qdrant y
+   arrancar el bot en una ventana que quede abierta:
+
+   ```powershell
+   docker compose up -d qdrant
+   ```
 
    ```powershell
    .\.venv\Scripts\python.exe -m app.bot.telegram_bot
    ```
 
-   Está listo cuando aparece `Modelo de embeddings cargado; bot listo.`
-   Probar enviando `/start` a **@agente_infra_ti_bot** en Telegram.
+3. **Probar:** el bot está listo cuando su registro muestra `Modelo de embeddings cargado; bot listo.`
+   Enviar `/start` a **@agente_infra_ti_bot** en Telegram.
+
+> Si el índice está vacío (primera vez o volumen borrado), con Qdrant encendido:
+> `docker compose run --rm agente sh -c "python -m app.rag.ingest && python -m app.rag.index"`
 
 > ⚠️ Solo puede haber **una** copia del bot encendida con el mismo token. Si hay dos,
 > Telegram responde `409 Conflict`. Antes de arrancarlo, verificar que no esté corriendo
@@ -61,20 +72,20 @@ libera la mayor parte de la memoria.
 
 ## Apagar
 
-1. **Detener el bot:** en su ventana, pulsar **Ctrl + C**.
+1. **Detener el bot y Qdrant (forma A, Docker)** — los datos del índice **se conservan**:
+
+   ```powershell
+   docker compose stop
+   ```
+
+   **Forma B:** en la ventana del bot, pulsar **Ctrl + C** y luego `docker compose stop`.
    Si se arrancó en segundo plano y no hay ventana, detenerlo así (solo afecta al bot):
 
    ```powershell
    Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object CommandLine -like '*app.bot.telegram_bot*' | ForEach-Object { Stop-Process -Id $_.ProcessId }
    ```
 
-2. **Detener Qdrant** (los datos del índice **se conservan**):
-
-   ```powershell
-   docker compose stop
-   ```
-
-3. **Cerrar Docker Desktop** (clic derecho en la ballena de la bandeja → *Quit Docker Desktop*)
+2. **Cerrar Docker Desktop** (clic derecho en la ballena de la bandeja → *Quit Docker Desktop*)
    y apagar la máquina virtual de WSL para liberar la RAM:
 
    ```powershell
@@ -91,9 +102,10 @@ libera la mayor parte de la memoria.
 
 Docker Desktop → *Settings* → *General* → desmarcar
 **«Start Docker Desktop when you sign in to your computer»**.
-Además, Qdrant tiene `restart: unless-stopped`: si se apaga con `docker compose stop`
-no vuelve a arrancar solo; si Docker se cierra con Qdrant encendido, Qdrant se
-levantará la próxima vez que se abra Docker Desktop.
+Además, Qdrant y el agente tienen `restart: unless-stopped`: si se apagan con
+`docker compose stop` no vuelven a arrancar solos; si Docker se cierra con ellos
+encendidos, **se levantarán (y el bot volverá a responder) la próxima vez que se abra
+Docker Desktop**. Por eso conviene apagar siempre con `docker compose stop` primero.
 
 ---
 
@@ -109,7 +121,7 @@ No debe mostrar nada (el bot está apagado).
 docker ps
 ```
 
-Debe fallar con un error de conexión (Docker apagado) o no listar `qdrant`.
+Debe fallar con un error de conexión (Docker apagado) o no listar `qdrant` ni `agente`.
 
 En Telegram, el bot no responde a `/start`.
 
