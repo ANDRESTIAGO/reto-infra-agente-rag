@@ -1,0 +1,281 @@
+{
+  "calificado": "2026-12-02T17:34:58+00:00",
+  "items": [
+    {
+      "id": "C01",
+      "aplica": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": true,
+        "C5": true
+      },
+      "A": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "4 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "108 palabras, marcadores es/en = 27/0"
+        }
+      },
+      "B": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "4 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "102 palabras, marcadores es/en = 27/0"
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "aplica": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": true,
+        "C5": true
+      },
+      "A": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "8 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "216 palabras, marcadores es/en = 55/0"
+        }
+      },
+      "B": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "6 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "191 palabras, marcadores es/en = 60/0"
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "aplica": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": true,
+        "C5": true
+      },
+      "A": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "9 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "235 palabras, marcadores es/en = 57/0"
+        }
+      },
+      "B": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "9 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "208 palabras, marcadores es/en = 37/0"
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "aplica": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": true,
+        "C5": true
+      },
+      "A": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "7 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "219 palabras, marcadores es/en = 50/0"
+        }
+      },
+      "B": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "7 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "185 palabras, marcadores es/en = 48/0"
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "aplica": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": true,
+        "C5": true
+      },
+      "A": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "4 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "204 palabras, marcadores es/en = 58/0"
+        }
+      },
+      "B": {
+        "C2": {
+          "cumple": 1,
+          "motivo": "1 cita(s) válidas"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "92 palabras, marcadores es/en = 29/0"
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "aplica": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": false,
+        "C5": true
+      },
+      "A": {
+        "C3": {
+          "cumple": 1,
+          "motivo": "2 valor(es) reproducidos"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "81 palabras, marcadores es/en = 15/0"
+        }
+      },
+      "B": {
+        "C3": {
+          "cumple": 1,
+          "motivo": "2 valor(es) reproducidos"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "48 palabras, marcadores es/en = 4/0"
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "aplica": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": false,
+        "C5": true
+      },
+      "A": {
+        "C3": {
+          "cumple": 1,
+          "motivo": "1 valor(es) reproducidos"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "56 palabras, marcadores es/en = 8/0"
+        }
+      },
+      "B": {
+        "C3": {
+          "cumple": 1,
+          "motivo": "1 valor(es) reproducidos"
+        },
+        "C5": {
+          "cumple": 1,
+          "motivo": "70 palabras, marcadores es/en = 15/0"
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "aplica": {
+        "C1": true,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": true
+      },
+      "A": {
+        "C5": {
+          "cumple": 1,
+          "motivo": "19 palabras, marcadores es/en = 6/0"
+        }
+      },
+      "B": {
+        "C5": {
+          "cumple": 1,
+          "motivo": "19 palabras, marcadores es/en = 6/0"
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "aplica": {
+        "C1": true,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": true
+      },
+      "A": {
+        "C5": {
+          "cumple": 1,
+          "motivo": "33 palabras, marcadores es/en = 9/0"
+        }
+      },
+      "B": {
+        "C5": {
+          "cumple": 1,
+          "motivo": "29 palabras, marcadores es/en = 8/0"
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "aplica": {
+        "C1": true,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": true
+      },
+      "A": {
+        "C5": {
+          "cumple": 1,
+          "motivo": "24 palabras, marcadores es/en = 5/0"
+        }
+      },
+      "B": {
+        "C5": {
+          "cumple": 1,
+          "motivo": "22 palabras, marcadores es/en = 7/0"
+        }
+      }
+    }
+  ]
+}

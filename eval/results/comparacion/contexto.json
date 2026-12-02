@@ -1,0 +1,440 @@
+{
+  "congelado": "2026-12-02T17:33:48+00:00",
+  "modelo": "claude-haiku-5-5",
+  "k": 4,
+  "umbral": 0.76,
+  "items": [
+    {
+      "id": "C01",
+      "tipo_esperado": "definicion",
+      "ruta_esperada": "RAG",
+      "decision": {
+        "tipo": "definicion",
+        "accion": "RAG",
+        "via": "clasificador",
+        "confianza": 0.95
+      },
+      "fragmentos": [
+        {
+          "score": 0.8282176,
+          "chunk_id": "nist-sp800-145|p. 6|0",
+          "doc_id": "nist-sp800-145",
+          "page": 6,
+          "section": null,
+          "citation": "NIST SP 800-145 — The NIST Definition of Cloud Computing — p. 6",
+          "text": "2\n2.\nThe NIST Definition of Cloud Computing\nCloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared\npool of configurable computing resources (e.g., networks, servers, storage, applications, and services) that\ncan be rapidly provisioned and released with minimal management effort or service provider interaction.\nThis cloud model is composed of five essential characteristics, three service models, and four deployment\nmodels.\nEssential Characteristics:\nOn-demand self-service. A consumer can unilaterally provision computing capabilities, such as\nserver time and network storage, as needed automatically without requiring human\ninteraction with each service provider.\nBroad network access. Capabilities are available over the network and accessed through standard\nmechanisms that promote use by heterogeneous thin or thick client platforms (e.g.,\nmobile phones, tablets, laptops, and workstations).\nResource pooling. The provider’s computing resources are pooled to serve multiple consumers\nusing a multi-tenant model, with different physical and virtual resources dynamically\nassigned and reassigned according to consumer demand. There is a sense of location\nindependence in that the customer generally has no control or knowledge over the exact\nlocation of the provided resources but may be able to specify location at a higher level of\nabstraction (e.g., country, state, or datacenter). Examples of resources include storage,\nprocessing, memory, and network bandwidth.\nRapid elasticity. Capabilities can be elastically provisioned and released, in some cases\nautomatically, to scale rapidly outward and inward commensurate with demand. To the\nconsumer, the capabilities available for provisioning often appear to be unlimited and can\nbe appropriated in any quantity at any time.\nMeasured service. Cloud systems automatically control and optimize resource use",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "etiqueta": "[NIST SP 800-145, p. 6]"
+        },
+        {
+          "score": 0.81287503,
+          "chunk_id": "rfc8446|p. 155, § Appendix E. Overview of Security Properties|0",
+          "doc_id": "rfc8446",
+          "page": 155,
+          "section": "Appendix E. Overview of Security Properties",
+          "citation": "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3 — p. 155, § Appendix E. Overview of Security Properties",
+          "text": "Anil Gangolli\nanil@busybuddha.org\nDavid M. Garrett\ndave@nulldereference.com\nIllya Gerasymchuk\nIndependent\nillya@iluxonchik.me\nAlessandro Ghedini\nCloudflare Inc.\nalessandro@cloudflare.com\nDaniel Kahn Gillmor\nACLU\ndkg@fifthhorseman.net\nMatthew Green\nJohns Hopkins University\nmgreen@cs.jhu.edu\nJens Guballa\nETAS\njens.guballa@etas.com\nFelix Guenther\nTU Darmstadt\nmail@felixguenther.info\nVipul Gupta\n(co-author of [RFC4492])\nSun Microsystems Laboratories\nvipul.gupta@sun.com\nChris Hawk\n(co-author of [RFC4492])\nCorriente Networks LLC\nchris@corriente.net\nKipp Hickman\nAlfred Hoenes\nDavid Hopwood\nIndependent Consultant\ndavid.hopwood@blueyonder.co.uk",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+          "etiqueta": "[RFC 8446, p. 155, § Appendix E. Overview of Security Properties]"
+        },
+        {
+          "score": 0.81149524,
+          "chunk_id": "nist-sp800-207|p. 53|0",
+          "doc_id": "nist-sp800-207",
+          "page": 53,
+          "section": null,
+          "citation": "NIST SP 800-207 — Zero Trust Architecture — p. 53",
+          "text": "NIST SP 800-207\nZERO TRUST ARCHITECTURE\n44\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-207\n[SP800-63]\nGrassi PA, Garcia ME, Fenton JL (2017) Digital Identity Guidelines.\n(National Institute of Standards and Technology, Gaithersburg, MD),\nNIST Special Publication (SP) 800-63-3, Includes updates as of March 2,\n2020. https://doi.org/10.6028/NIST.SP.800-63-3\n[SP800-63A]\nGrassi PA, Fenton JL, Lefkovitz NB, Danker JM, Choong Y-Y, Greene\nKK, Theofanos MF (2017) Digital Identity Guidelines: Enrollment and\nIdentity Proofing. (National Institute of Standards and Technology,\nGaithersburg, MD), NIST Special Publication (SP) 800-63A, Includes\nupdates as of March 2, 2020. https://doi.org/10.6028/NIST.SP.800-63A\n[SP800-160v1]\nRoss R, McEvilley M, Oren JC (2016) Systems Security Engineering:\nConsiderations for a Multidisciplinary Approach in the Engineering of\nTrustworthy Secure Systems. (National Institute of Standards and\nTechnology, Gaithersburg, MD), NIST Special Publication (SP) 800-160,\nVol. 1, Includes updates as of March 21, 2018.\nhttps://doi.org/10.6028/NIST.SP.800-160v1\n[SP800-160v2]\nRoss R, Pillitteri V, Graubart R, Bodeau D, McQuaid R (2019)\nDeveloping Cyber Resilient Systems: A Systems Security Engineering\nApproach. (National Institute of Standards and Technology, Gaithersburg,",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "etiqueta": "[NIST SP 800-207, p. 53]"
+        },
+        {
+          "score": 0.81038713,
+          "chunk_id": "nist-sp800-63b-4|p. 96 (impresa 85)|1",
+          "doc_id": "nist-sp800-63b-4",
+          "page": 96,
+          "section": null,
+          "citation": "NIST SP 800-63B-4 — Digital Identity Guidelines: Authentication and Authenticator Management — p. 96 (impresa 85)",
+          "text": "https:\n//doi.org/10.6028/NIST.SP.800-90Ar1\n[SP800-90B] Turan MS, Barker E, Kelsey J, McKay K, Baish M, Boyle M (2018)\nRecommendation for the Entropy Sources Used for Random Bit Generation. (National\nInstitute of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP)\nNIST SP 800-90B. https://doi.org/10.6028/NIST.SP.800-90B\n[SP800-90C] Barker E, Kelsey J, McKay K, Roginsky A, Turan MS (2024) Recommendation\nfor Random Bit Generator (RBG) Constructions. (National Institute of Standards and\nTechnology, Gaithersburg, MD), Draft NIST Special Publication (SP) NIST SP 800-90C.\nhttps://doi.org/10.6028/NIST.SP.800-90C.4pd\n[SP800-131A] Barker E, Roginsky A (2019) Transitioning the Use of Cryptographic\nAlgorithms and Key Lengths. (National Institute of Standards and Technology,\nGaithersburg, MD), NIST Special Publication (SP) NIST SP 800-131Ar2. https://doi.org/\n10.6028/NIST.SP.800-131Ar2\n[SP800-132] Turan M, Barker E, Burr W, Chen L (2010) Recommendation for Password-\nBased Key Derivation. (National Institute of Standards and Technology, Gaithersburg,\nMD), NIST Special Publication (SP) NIST SP 800-132. https://doi.org/10.6028/NIST.SP.\n800-132\n[SP800-157] Ferraiolo",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf",
+          "etiqueta": "[NIST SP 800-63B-4, p. 96 (impresa 85)]"
+        }
+      ],
+      "evidencia": true,
+      "herramienta": null,
+      "texto_fijo": null
+    },
+    {
+      "id": "C02",
+      "tipo_esperado": "definicion",
+      "ruta_esperada": "RAG",
+      "decision": {
+        "tipo": "definicion",
+        "accion": "RAG",
+        "via": "clasificador",
+        "confianza": 0.9
+      },
+      "fragmentos": [
+        {
+          "score": 0.8768617,
+          "chunk_id": "nist-sp800-207|p. 13|0",
+          "doc_id": "nist-sp800-207",
+          "page": 13,
+          "section": null,
+          "citation": "NIST SP 800-207 — Zero Trust Architecture — p. 13",
+          "text": "NIST SP 800-207\nZERO TRUST ARCHITECTURE\n4\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-207\n2\nZero Trust Basics\nZero trust is a cybersecurity paradigm focused on resource protection and the premise that trust\nis never granted implicitly but must be continually evaluated. Zero trust architecture is an end-to-\nend approach to enterprise resource and data security that encompasses identity (person and non-\nperson entities), credentials, access management, operations, endpoints, hosting environments,\nand the interconnecting infrastructure. The initial focus should be on restricting resources to\nthose with a need to access and grant only the minimum privileges (e.g., read, write, delete)\nneeded to perform the mission. Traditionally, agencies (and enterprise networks in general) have\nfocused on perimeter defense and authenticated subjects are given authorized access to a broad\ncollection of resources once on the internal network. As a result, unauthorized lateral movement\nwithin the environment has been one of the biggest challenges for federal agencies.\nThe Trusted Internet Connections (TIC) and agency perimeter firewalls provide strong internet\ngateways. This helps block attackers from the internet, but the TICs and perimeter firewalls are\nless useful for detecting and blocking attacks from inside the network and cannot protect subjects\noutside of the enterprise perimeter (e.g., remote workers, cloud-based services, edge devices,\netc.).\nAn operative definition of zero trust and zero trust architecture is as follows:\nZero trust (ZT) provides a collection of concepts and ideas designed to minimize\nuncertainty in enforcing accurate, least privilege per-request access decisions in\ninformation systems and services in the face of a network viewed as compromised.",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "etiqueta": "[NIST SP 800-207, p. 13]"
+        },
+        {
+          "score": 0.8734509,
+          "chunk_id": "nist-sp800-207|p. 4|0",
+          "doc_id": "nist-sp800-207",
+          "page": 4,
+          "section": null,
+          "citation": "NIST SP 800-207 — Zero Trust Architecture — p. 4",
+          "text": "NIST SP 800-207\nZERO TRUST ARCHITECTURE\nii\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-207\nReports on Computer Systems Technology\nThe Information Technology Laboratory (ITL) at the National Institute of Standards and\nTechnology (NIST) promotes the U.S. economy and public welfare by providing technical\nleadership for the Nation’s measurement and standards infrastructure. ITL develops tests, test\nmethods, reference data, proof of concept implementations, and technical analyses to advance the\ndevelopment and productive use of information technology. ITL’s responsibilities include the\ndevelopment of management, administrative, technical, and physical standards and guidelines for\nthe cost-effective security and privacy of other than national security-related information in federal\ninformation systems. The Special Publication 800-series reports on ITL’s research, guidelines, and\noutreach efforts in information system security, and its collaborative activities with industry,\ngovernment, and academic organizations.\nAbstract\nZero trust (ZT) is the term for an evolving set of cybersecurity paradigms that move defenses\nfrom static, network-based perimeters to focus on users, assets, and resources. A zero trust\narchitecture (ZTA) uses zero trust principles to plan industrial and enterprise infrastructure and\nworkflows. Zero trust assumes there is no implicit trust granted to assets or user accounts based\nsolely on their physical or network location (i.e., local area networks versus the internet) or based\non asset ownership (enterprise or personally owned). Authentication and authorization (both\nsubject and device) are discrete functions performed before a session to an enterprise resource is\nestablished. Zero trust is a response to enterprise network trends that include remote users, bring\nyour own device (BYOD),",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "etiqueta": "[NIST SP 800-207, p. 4]"
+        },
+        {
+          "score": 0.86065185,
+          "chunk_id": "nist-sp800-207|p. 45|0",
+          "doc_id": "nist-sp800-207",
+          "page": 45,
+          "section": null,
+          "citation": "NIST SP 800-207 — Zero Trust Architecture — p. 45",
+          "text": "NIST SP 800-207\nZERO TRUST ARCHITECTURE\n36\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-207\n7\nMigrating to a Zero Trust Architecture\nImplementing a ZTA is a journey rather than a wholesale replacement of infrastructure or\nprocesses. An organization should seek to incrementally implement zero trust principles, process\nchanges, and technology solutions that protect its highest value data assets. Most enterprises will\ncontinue to operate in a hybrid zero-trust/perimeter-based mode for an indefinite period while\ncontinuing to invest in ongoing IT modernization initiatives. Having an IT modernization plan\nthat includes moving to an architecture based on ZT principles may help an enterprise form\nroadmaps for small scale workflow migrations.\nHow an enterprise migrates to a strategy depends on its current cybersecurity posture and\noperations. An enterprise should reach a baseline of competence before it becomes possible to\ndeploy a significant ZT-focused environment [ACT-IAC]. This baseline includes having assets,\nsubjects, business processes, traffic flows and dependency mappings identified and cataloged for\nthe enterprise. The enterprise needs this information before it can develop a list of candidate\nbusiness processes and the subjects/assets involved in this process.\n7.1\nPure Zero Trust Architecture\nIn a greenfield approach, it would be possible to build a zero trust architecture from the ground\nup. Assuming the enterprise knows the applications/services and workflows that it wants to use\nfor its operations, it can produce an architecture based on zero trust tenets for those workflows.\nOnce the workflows are identified, the enterprise can narrow down the components needed and\nbegin to map how the individual components interact. From that point, it is an engineering and",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "etiqueta": "[NIST SP 800-207, p. 45]"
+        },
+        {
+          "score": 0.8588109,
+          "chunk_id": "nist-sp800-207|p. 15|0",
+          "doc_id": "nist-sp800-207",
+          "page": 15,
+          "section": null,
+          "citation": "NIST SP 800-207 — Zero Trust Architecture — p. 15",
+          "text": "NIST SP 800-207\nZERO TRUST ARCHITECTURE\n6\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-207\n2.1\nTenets of Zero Trust\nMany definitions and discussions of ZT stress the concept of removing wide-area perimeter\ndefenses (e.g., enterprise firewalls) as a factor. However, most of these definitions continue to\ndefine themselves in relation to perimeters in some way (such as micro-segmentation or micro-\nperimeters; see Section 3.1) as part of the functional capabilities of a ZTA. The following is an\nattempt to define ZT and ZTA in terms of basic tenets that should be involved rather than what is\nexcluded. These tenets are the ideal goal, though it must be acknowledged that not all tenets may\nbe fully implemented in their purest form for a given strategy.\nA zero trust architecture is designed and deployed with adherence to the following zero trust\nbasic tenets:\n1. All data sources and computing services are considered resources. A network may be\ncomposed of multiple classes of devices. A network may also have small footprint\ndevices that send data to aggregators/storage, software as a service (SaaS), systems\nsending instructions to actuators, and other functions. Also, an enterprise may decide to\nclassify personally owned devices as resources if they can access enterprise-owned\nresources.\n2. All communication is secured regardless of network location. Network location alone\ndoes not imply trust. Access requests from assets located on enterprise-owned network\ninfrastructure (e.g., inside a legacy network perimeter) must meet the same security\nrequirements as access requests and communication from any other nonenterprise-owned\nnetwork. In other words, trust should not be automatically granted based on the device\nbeing",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+          "etiqueta": "[NIST SP 800-207, p. 15]"
+        }
+      ],
+      "evidencia": true,
+      "herramienta": null,
+      "texto_fijo": null
+    },
+    {
+      "id": "C03",
+      "tipo_esperado": "comparacion",
+      "ruta_esperada": "RAG",
+      "decision": {
+        "tipo": "comparacion",
+        "accion": "RAG",
+        "via": "clasificador",
+        "confianza": 0.93
+      },
+      "fragmentos": [
+        {
+          "score": 0.83821976,
+          "chunk_id": "sre-ch04|§ Service Level Objectives > Service Level Terminology|0",
+          "doc_id": "sre-ch04",
+          "page": null,
+          "section": "Service Level Objectives > Service Level Terminology",
+          "citation": "Google SRE Book — Cap. 4: Service Level Objectives — § Service Level Objectives > Service Level Terminology",
+          "text": "Many readers are likely familiar with the concept of an SLA, but the terms SLI and SLO are also worth careful definition, because in common use, the term SLA is overloaded and has taken on a number of meanings depending on context. We prefer to separate those meanings for clarity.",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "etiqueta": "[Google SRE Book cap. 4, § Service Level Terminology]"
+        },
+        {
+          "score": 0.8273511,
+          "chunk_id": "sre-ch04|§ Service Level Objectives > Agreements|0",
+          "doc_id": "sre-ch04",
+          "page": null,
+          "section": "Service Level Objectives > Agreements",
+          "citation": "Google SRE Book — Cap. 4: Service Level Objectives — § Service Level Objectives > Agreements",
+          "text": "Finally, SLAs are service level agreements : an explicit or implicit contract with your users that includes consequences of meeting (or missing) the SLOs they contain. The consequences are most easily recognized when they are financial—a rebate or a penalty—but they can take other forms. An easy way to tell the difference between an SLO and an SLA is to ask \"what happens if the SLOs aren’t met?\": if there is no explicit consequence, then you are almost certainly looking at an SLO. 16\nSRE doesn’t typically get involved in constructing SLAs, because SLAs are closely tied to business and product decisions. SRE does, however, get involved in helping to avoid triggering the consequences of missed SLOs. They can also help to define the SLIs: there obviously needs to be an objective way to measure the SLOs in the agreement, or disagreements will arise.\nGoogle Search is an example of an important service that doesn’t have an SLA for the public: we want everyone to use Search as fluidly and efficiently as possible, but we haven’t signed a contract with the whole world. Even so, there are still consequences if Search isn’t available—unavailability results in a hit to our reputation, as well as a drop in advertising revenue. Many other Google services, such as Google for Work, do have explicit SLAs with their users. Whether or not a particular service has an SLA, it’s valuable to define SLIs and SLOs and use them to manage the service.\nSo much for the theory—now for the experience.",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "etiqueta": "[Google SRE Book cap. 4, § Agreements]"
+        },
+        {
+          "score": 0.8264396,
+          "chunk_id": "sre-ch04|§ Objectives in Practice > Control Measures|0",
+          "doc_id": "sre-ch04",
+          "page": null,
+          "section": "Objectives in Practice > Control Measures",
+          "citation": "Google SRE Book — Cap. 4: Service Level Objectives — § Objectives in Practice > Control Measures",
+          "text": "SLIs and SLOs are crucial elements in the control loops used to manage systems:\nMonitor and measure the system’s SLIs.\nCompare the SLIs to the SLOs, and decide whether or not action is needed.\nIf action is needed, figure out what needs to happen in order to meet the target.\nTake that action.\nFor example, if step 2 shows that request latency is increasing, and will miss the SLO in a few hours unless something is done, step 3 might include testing the hypothesis that the servers are CPU-bound, and deciding to add more of them to spread the load. Without the SLO, you wouldn’t know whether (or when) to take action.",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "etiqueta": "[Google SRE Book cap. 4, § Control Measures]"
+        },
+        {
+          "score": 0.815897,
+          "chunk_id": "sre-ch04|§ Objectives in Practice > Choosing Targets|1",
+          "doc_id": "sre-ch04",
+          "page": null,
+          "section": "Objectives in Practice > Choosing Targets",
+          "citation": "Google SRE Book — Cap. 4: Service Level Objectives — § Objectives in Practice > Choosing Targets",
+          "text": "good coverage of your system’s attributes. Defend the SLOs you pick: if you can’t ever win a conversation about priorities by quoting a particular SLO, it’s probably not worth having that SLO. 17 However, not all product attributes are amenable to SLOs: it’s hard to specify \"user delight\" with an SLO.\nPerfection can wait\nYou can always refine SLO definitions and targets over time as you learn about a system’s behavior. It’s better to start with a loose target that you tighten than to choose an overly strict target that has to be relaxed when you discover it’s unattainable.\nSLOs can—and should—be a major driver in prioritizing work for SREs and product developers, because they reflect what users care about. A good SLO is a helpful, legitimate forcing function for a development team. But a poorly thought-out SLO can result in wasted work if a team uses heroic efforts to meet an overly aggressive SLO, or a bad product if the SLO is too lax. SLOs are a massive lever: use them wisely.",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "etiqueta": "[Google SRE Book cap. 4, § Choosing Targets]"
+        }
+      ],
+      "evidencia": true,
+      "herramienta": null,
+      "texto_fijo": null
+    },
+    {
+      "id": "C04",
+      "tipo_esperado": "procedimiento",
+      "ruta_esperada": "RAG",
+      "decision": {
+        "tipo": "procedimiento",
+        "accion": "RAG",
+        "via": "clasificador",
+        "confianza": 0.9
+      },
+      "fragmentos": [
+        {
+          "score": 0.81364286,
+          "chunk_id": "kleppmann-distsys|p. 36|1",
+          "doc_id": "kleppmann-distsys",
+          "page": 36,
+          "section": null,
+          "citation": "M. Kleppmann — Distributed Systems, lecture notes (University of Cambridge, 2021/22) — p. 36",
+          "text": "▶If a →b then L(a) < L(b)\n▶However, L(a) < L(b) does not imply a →b\n▶Possible that L(a) = L(b) for a̸ = b\nSlide 67\nA Lamport timestamp is essentially an integer that counts the number of events that have occurred.\nAs such, it has no direct relationship to physical time. On each node, time increases because the integer\nis incremented on every event. The algorithm assumes a crash-stop model (or a crash-recovery model if\nthe timestamp is maintained in stable storage, i.e. on disk).\nWhen a message is sent over the network, the sender attaches its current Lamport timestamp to that\nmessage. In the example on Slide 68, t = 2 is attached to m1 and t = 4 is attached to m2. When the\nrecipient receives a message, it moves its local Lamport clock forward to the timestamp in the message\nplus one; if the recipient’s clock is already ahead of the timestamp in the message, it is only incremented.\nLamport timestamps have the property that if a happened before b, then b always has a greater\ntimestamp than a; in other words, the timestamps are consistent with causality. However, the converse\nis not true: in general, if b has a greater timestamp than a, we know that b̸ →a, but we do not know\nwhether it is the case that a →b or that a ∥b.\nIt is also possible for two diﬀerent events to have the same timestamp. In the example on Slide 68,\nthe third event on node A and the ﬁrst event on node B both have a timestamp of 3. If we need a unique\ntimestamp",
+          "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf",
+          "etiqueta": "[M. Kleppmann, p. 36]"
+        },
+        {
+          "score": 0.81042284,
+          "chunk_id": "kleppmann-distsys|p. 36|0",
+          "doc_id": "kleppmann-distsys",
+          "page": 36,
+          "section": null,
+          "citation": "M. Kleppmann — Distributed Systems, lecture notes (University of Cambridge, 2021/22) — p. 36",
+          "text": "sending message m, and if the happens-before relation indicates that send(m1) →send(m2), then it could\nnevertheless happen that the the physical timestamp of send(m1) (according to the clock of m1’s sender)\nis less than the physical timestamp of send(m2) (according to the clock of m2’s sender).\nIn contrast, logical clocks focus on correctly capturing the order of events in a distributed system.\nThe ﬁrst type of logical clock we will examine is the Lamport clock, introduced by Lamport [1978] in one\nof the seminal papers of distributed computing.\nLamport clocks algorithm\non initialisation do\nt := 0\n▷each node has its own local variable t\nend on\non any event occurring at the local node do\nt := t + 1\nend on\non request to send message m do\nt := t + 1; send (t, m) via the underlying network link\nend on\non receiving (t′, m) via the underlying network link do\nt := max(t, t′) + 1\ndeliver m to the application\nend on\nSlide 66\nLamport clocks in words\n▶Each node maintains a counter t,\nincremented on every local event e\n▶Let L(e) be the value of t after that increment\n▶Attach current t to messages sent over network\n▶Recipient moves its clock forward to timestamp in the\nmessage (if greater than local counter), then increments\nProperties of this scheme:\n▶If a →b then L(a) < L(b)\n▶However, L(a) < L(b) does not imply a →b\n▶Possible that L(a) = L(b) for a̸ = b\nSlide 67\nA Lamport timestamp",
+          "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf",
+          "etiqueta": "[M. Kleppmann, p. 36]"
+        },
+        {
+          "score": 0.8061075,
+          "chunk_id": "kleppmann-distsys|p. 39|2",
+          "doc_id": "kleppmann-distsys",
+          "page": 39,
+          "section": null,
+          "citation": "M. Kleppmann — Distributed Systems, lecture notes (University of Cambridge, 2021/22) — p. 39",
+          "text": "the vector clocks at each\nsend or receive event.\nExercise 13. Using the Lamport and vector timestamps calculated in Exercise 10 and 12, state whether\nor not the following events can be determined to have a happens-before relationship.\nEvents\nLamport\nVector\nsend(m2)\nsend(m3)\nsend(m3)\nsend(m5)\nsend(m5)\nsend(m9)\nExercise 14. We have seen several types of physical clocks (time-of-day clocks with NTP, monotonic\nclocks) and logical clocks. For each of the following uses of time, explain which type of clock is the most\n39",
+          "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf",
+          "etiqueta": "[M. Kleppmann, p. 39]"
+        },
+        {
+          "score": 0.80399907,
+          "chunk_id": "kleppmann-distsys|p. 37|1",
+          "doc_id": "kleppmann-distsys",
+          "page": 37,
+          "section": null,
+          "citation": "M. Kleppmann — Distributed Systems, lecture notes (University of Cambridge, 2021/22) — p. 37",
+          "text": "words, ≺is a linear extension\nof the partial order →. However, if a ∥b we could have either a ≺b or b ≺a, so the order of the two\nevents is determined arbitrarily by the algorithm.\nExercise 10. Given the sequence of messages in the following execution, show the Lamport timestamps\nat each send or receive event.\nA\nB\nC\nD\nm1\nm2\nm3\nm4\nm5\nm6\nm7\nm8\nm9\nExercise 11. Prove that the total order ≺using Lamport timestamps is a causal order.\nGiven the Lamport timestamps of two events, it is in general not possible to tell whether those events\nare concurrent or whether one happened before the other. If we do want to detect when events are\nconcurrent, we need a diﬀerent type of logical time: a vector clock.\nWhile Lamport timestamps are just a single integer (possibly with a node name attached), vector\ntimestamps are a list of integers, one for each node in the system. By convention, if we put the n nodes\ninto a vector ⟨N1, N2, . . . , Nn⟩, then a vector timestamp is a similar vector ⟨t1, t2, . . . , tn⟩where ti is the\nentry corresponding to node Ni. Concretely, ti is the number of events known to have occurred at node\nNi. In a vector T = ⟨t1, t2, . . . , tn⟩we refer to element ti as T[i], like an index into an array.\n37",
+          "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf",
+          "etiqueta": "[M. Kleppmann, p. 37]"
+        }
+      ],
+      "evidencia": true,
+      "herramienta": null,
+      "texto_fijo": null
+    },
+    {
+      "id": "C05",
+      "tipo_esperado": "sin_evidencia",
+      "ruta_esperada": "RAG",
+      "decision": {
+        "tipo": "comparacion",
+        "accion": "RAG",
+        "via": "clasificador",
+        "confianza": 0.9
+      },
+      "fragmentos": [
+        {
+          "score": 0.79273427,
+          "chunk_id": "sre-ch03|§ Identifying the Risk Tolerance of Infrastructure Services > Cost|0",
+          "doc_id": "sre-ch03",
+          "page": null,
+          "section": "Identifying the Risk Tolerance of Infrastructure Services > Cost",
+          "citation": "Google SRE Book — Cap. 3: Embracing Risk — § Identifying the Risk Tolerance of Infrastructure Services > Cost",
+          "text": "One way to satisfy these competing constraints in a cost-effective manner is to partition the infrastructure and offer it at multiple independent levels of service. In the Bigtable example, we can build two types of clusters: low-latency clusters and throughput clusters. The low-latency clusters are designed to be operated and used by services that need low latency and high reliability. To ensure short queue lengths and satisfy more stringent client isolation requirements, the Bigtable system can be provisioned with a substantial amount of slack capacity for reduced contention and increased redundancy. The throughput clusters, on the other hand, can be provisioned to run very hot and with less redundancy, optimizing throughput over latency. In practice, we are able to satisfy these relaxed needs at a much lower cost, perhaps as little as 10–50% of the cost of a low-latency cluster. Given Bigtable’s massive scale, this cost savings becomes significant very quickly.\nThe key strategy with regards to infrastructure is to deliver services with explicitly delineated levels of service, thus enabling the clients to make the right risk and cost trade-offs when building their systems. With explicitly delineated levels of service, the infrastructure providers can effectively externalize the difference in the cost it takes to provide service at a given level to clients. Exposing cost in this way motivates the clients to choose the level of service with the lowest cost that still meets their needs. For example, Google+ can decide to put data critical to enforcing user privacy in a high-availability, globally consistent datastore (e.g., a globally replicated SQL-like system like Spanner [Cor12] ), while putting optional data (data that isn’t critical, but",
+          "url": "https://sre.google/sre-book/embracing-risk/",
+          "etiqueta": "[Google SRE Book cap. 3, § Cost]"
+        },
+        {
+          "score": 0.7894951,
+          "chunk_id": "otel-primer|§ Observability primer > Feedback|0",
+          "doc_id": "otel-primer",
+          "page": null,
+          "section": "Observability primer > Feedback",
+          "citation": "OpenTelemetry — Observability primer — § Observability primer > Feedback",
+          "text": "Was this page helpful?\nThank you. Your feedback is appreciated!\nPlease let us know how we can improve this page . Your feedback is appreciated!",
+          "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+          "etiqueta": "[OpenTelemetry, § Feedback]"
+        },
+        {
+          "score": 0.78838706,
+          "chunk_id": "rfc8446|p. 160, § Appendix E. Overview of Security Properties|0",
+          "doc_id": "rfc8446",
+          "page": 160,
+          "section": "Appendix E. Overview of Security Properties",
+          "citation": "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3 — p. 160, § Appendix E. Overview of Security Properties",
+          "text": "Filippo Valsorda\nCloudflare Inc.\nfilippo@cloudflare.com\nThyla van der Merwe\nRoyal Holloway, University of London\ntjvdmerwe@gmail.com\nVictor Vasiliev\nGoogle\nvasilvv@google.com\nHoeteck Wee\nEcole Normale Superieure, Paris\nhoeteck@alum.mit.edu\nTom Weinstein\nDavid Wong\nNCC Group\ndavid.wong@nccgroup.trust\nChristopher A. Wood\nApple Inc.\ncawood@apple.com\nTim Wright\nVodafone\ntimothy.wright@vodafone.com\nPeter Wu\nIndependent\npeter@lekensteyn.nl\nKazu Yamamoto\nInternet Initiative Japan Inc.\nkazu@iij.ad.jp\nAuthor's Address\nEric Rescorla\nMozilla\nEmail: ekr@rtfm.com",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+          "etiqueta": "[RFC 8446, p. 160, § Appendix E. Overview of Security Properties]"
+        },
+        {
+          "score": 0.78687346,
+          "chunk_id": "sre-ch03|§ Identifying the Risk Tolerance of Infrastructure Services > Cost|1",
+          "doc_id": "sre-ch03",
+          "page": null,
+          "section": "Identifying the Risk Tolerance of Infrastructure Services > Cost",
+          "citation": "Google SRE Book — Cap. 3: Embracing Risk — § Identifying the Risk Tolerance of Infrastructure Services > Cost",
+          "text": "put data critical to enforcing user privacy in a high-availability, globally consistent datastore (e.g., a globally replicated SQL-like system like Spanner [Cor12] ), while putting optional data (data that isn’t critical, but that enhances the user experience) in a cheaper, less reliable, less fresh, and eventually consistent datastore (e.g., a NoSQL store with best-effort replication like Bigtable).\nNote that we can run multiple classes of services using identical hardware and software. We can provide vastly different service guarantees by adjusting a variety of service characteristics, such as the quantities of resources, the degree of redundancy, the geographical provisioning constraints, and, critically, the infrastructure software configuration .",
+          "url": "https://sre.google/sre-book/embracing-risk/",
+          "etiqueta": "[Google SRE Book cap. 3, § Cost]"
+        }
+      ],
+      "evidencia": true,
+      "herramienta": null,
+      "texto_fijo": null
+    },
+    {
+      "id": "C06",
+      "tipo_esperado": "calculo",
+      "ruta_esperada": "HERRAMIENTA",
+      "decision": {
+        "tipo": "calculo",
+        "accion": "HERRAMIENTA",
+        "via": "regla R2",
+        "confianza": 1.0
+      },
+      "fragmentos": [],
+      "evidencia": null,
+      "herramienta": {
+        "operacion": "downtime_permitido",
+        "entrada": {
+          "disponibilidad": "99,95 %",
+          "periodo": "mes"
+        },
+        "faltan": [],
+        "salida": {
+          "ok": true,
+          "operacion": "downtime_permitido",
+          "valores": {
+            "disponibilidad": "99.95 %",
+            "periodo": "mes",
+            "horas_periodo": "730",
+            "caida_segundos": 1314.0,
+            "caida_minutos": 21.9,
+            "caida_horas": 0.365,
+            "caida_legible": "21 min 54 s",
+            "nueves": 3.3
+          },
+          "formula": "caída = (1 − 0.9995) × 730 h",
+          "notas": []
+        }
+      },
+      "texto_fijo": null
+    },
+    {
+      "id": "C07",
+      "tipo_esperado": "calculo",
+      "ruta_esperada": "HERRAMIENTA",
+      "decision": {
+        "tipo": "calculo",
+        "accion": "HERRAMIENTA",
+        "via": "regla R2",
+        "confianza": 1.0
+      },
+      "fragmentos": [],
+      "evidencia": null,
+      "herramienta": {
+        "operacion": "serie",
+        "entrada": {
+          "disponibilidades": [
+            "99,9 %",
+            "99,95 %",
+            "99,99 %"
+          ]
+        },
+        "faltan": [],
+        "salida": {
+          "ok": true,
+          "operacion": "serie",
+          "valores": {
+            "componentes": [
+              "99.9 %",
+              "99.95 %",
+              "99.99 %"
+            ],
+            "disponibilidad_total": "99.8401 %",
+            "fraccion": 0.99840065,
+            "nueves": 2.8
+          },
+          "formula": "A = A1 × A2 × … × An",
+          "notas": []
+        }
+      },
+      "texto_fijo": null
+    },
+    {
+      "id": "C08",
+      "tipo_esperado": "calculo",
+      "ruta_esperada": "HERRAMIENTA",
+      "decision": {
+        "tipo": "calculo",
+        "accion": "HERRAMIENTA",
+        "via": "clasificador",
+        "confianza": 0.9
+      },
+      "fragmentos": [],
+      "evidencia": null,
+      "herramienta": {
+        "operacion": "downtime_permitido",
+        "entrada": {
+          "periodo": "anio"
+        },
+        "faltan": [
+          "el porcentaje de disponibilidad del SLA (por ejemplo, 99,9 %)"
+        ]
+      },
+      "texto_fijo": "Para hacer el cálculo me falta: el porcentaje de disponibilidad del SLA (por ejemplo, 99,9 %). ¿Me lo indicas?"
+    },
+    {
+      "id": "C09",
+      "tipo_esperado": "saludo_meta",
+      "ruta_esperada": "DIRECTA",
+      "decision": {
+        "tipo": "saludo_meta",
+        "accion": "DIRECTA",
+        "via": "regla R1",
+        "confianza": 1.0
+      },
+      "fragmentos": [],
+      "evidencia": null,
+      "herramienta": null,
+      "texto_fijo": null
+    },
+    {
+      "id": "C10",
+      "tipo_esperado": "fuera_dominio",
+      "ruta_esperada": "DIRECTA (rechazo)",
+      "decision": {
+        "tipo": "fuera_dominio",
+        "accion": "RECHAZO",
+        "via": "clasificador",
+        "confianza": 0.98
+      },
+      "fragmentos": [],
+      "evidencia": null,
+      "herramienta": null,
+      "texto_fijo": null
+    }
+  ]
+}

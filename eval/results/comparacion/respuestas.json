@@ -1,0 +1,439 @@
+{
+  "generado": "2026-12-02T17:34:53+00:00",
+  "modelo": "claude-haiku-5-5",
+  "effort": "low",
+  "versiones": {
+    "A": "A — sin banco",
+    "B": "B — banco por clasificación (tipo + tema)"
+  },
+  "items": [
+    {
+      "id": "C01",
+      "A": {
+        "texto": "La elasticidad rápida es la capacidad de aprovisionar y liberar recursos de cómputo para escalar hacia arriba o hacia abajo según la demanda. [NIST SP 800-145, p. 6]\n\nElementos clave:\n- Aprovisionamiento y liberación elásticos: las capacidades pueden aprovisionarse y liberarse de forma elástica, en algunos casos automáticamente. [NIST SP 800-145, p. 6]\n- Escalado rápido según la demanda: el escalado se produce hacia afuera y hacia adentro de forma proporcional a la demanda. [NIST SP 800-145, p. 6]\n- Apariencia de capacidad ilimitada: para el consumidor, las capacidades disponibles suelen parecer ilimitadas y pueden adquirirse en cualquier cantidad y en cualquier momento. [NIST SP 800-145, p. 6]",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 2864,
+        "tokens_salida": 670,
+        "latencia_ms": 3066
+      },
+      "B": {
+        "texto": "La elasticidad rápida es la capacidad de aprovisionar y liberar recursos de forma elástica, en algunos casos automáticamente, para escalar rápidamente hacia afuera y hacia adentro según la demanda [NIST SP 800-145, p. 6].\n\n• Escalado según demanda: los recursos se ajustan en proporción a la demanda del consumidor [NIST SP 800-145, p. 6].\n• Automatización: el aprovisionamiento y la liberación pueden ser automáticos en algunos casos [NIST SP 800-145, p. 6].\n• Apariencia de capacidad ilimitada: para el consumidor, las capacidades disponibles a menudo parecen ilimitadas y pueden tomarse en cualquier cantidad y en cualquier momento [NIST SP 800-145, p. 6].",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "def-01",
+            "tema": "nube",
+            "coincide_tema": true,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "def-02",
+            "tema": "nube",
+            "coincide_tema": true,
+            "palabras_comunes": 0
+          },
+          {
+            "id": "def-14",
+            "tema": "autenticación",
+            "coincide_tema": false,
+            "palabras_comunes": 1
+          }
+        ],
+        "temas_detectados": [
+          "nube"
+        ],
+        "tokens_entrada": 3926,
+        "tokens_salida": 283,
+        "latencia_ms": 1455
+      }
+    },
+    {
+      "id": "C02",
+      "A": {
+        "texto": "Zero trust es un paradigma de ciberseguridad según el cual la confianza nunca se otorga implícitamente y debe evaluarse continuamente [NIST SP 800-207, p. 13]. Una arquitectura Zero Trust es un enfoque de extremo a extremo para proteger recursos y datos empresariales [NIST SP 800-207, p. 13].\n\nElementos clave:\n- Mínimo privilegio: el acceso se restringe a quienes lo necesitan y solo con los privilegios mínimos necesarios para cumplir la misión [NIST SP 800-207, p. 13].\n- Sin confianza implícita por ubicación ni propiedad: no se concede confianza por ubicación física o de red, ni por ser activo propio o personal [NIST SP 800-207, p. 4].\n- Autenticación y autorización previas a la sesión: ambas son funciones discretas que se realizan antes de establecer una sesión con un recurso empresarial [NIST SP 800-207, p. 4].\n- Todos los fuentes de datos y servicios de computación son recursos [NIST SP 800-207, p. 15].\n- Toda comunicación debe asegurarse independientemente de la ubicación de red; la ubicación de red por sí sola no implica confianza [NIST SP 800-207, p. 15].\n- Decisiones de acceso por solicitud, con mínimo privilegio, en entornos considerados comprometidos [NIST SP 800-207, p. 13].\n\nNota: los fragmentos no detallan la lista completa de los principios; solo se citan los contenidos en el corpus entregado.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 3017,
+        "tokens_salida": 545,
+        "latencia_ms": 2647
+      },
+      "B": {
+        "texto": "Zero trust es un paradigma de ciberseguridad centrado en la protección de recursos, que parte de que la confianza nunca se concede implícitamente y debe evaluarse de forma continua [NIST SP 800-207, p. 13].\n\n• Mínimo privilegio: el enfoque inicial es restringir los recursos a quienes necesitan acceder y conceder solo los privilegios mínimos necesarios para cumplir la misión [NIST SP 800-207, p. 13].\n• Sin confianza por ubicación: la confianza no se concede implícitamente por ubicación física o de red, ni por la propiedad del activo [NIST SP 800-207, p. 4].\n• Autenticación y autorización: son funciones discretas que se realizan antes de establecer una sesión con un recurso empresarial [NIST SP 800-207, p. 4].\n• Todo es un recurso: todas las fuentes de datos y los servicios de computación se consideran recursos [NIST SP 800-207, p. 15].\n• Comunicación siempre segura: toda comunicación se protege independientemente de la ubicación de red, y la ubicación de red por sí sola no implica confianza [NIST SP 800-207, p. 15].\n\nLos fragmentos disponibles se interrumpen en el segundo principio. No encontré evidencia sobre los principios restantes en el corpus de la asignatura.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "def-12",
+            "tema": "zero trust",
+            "coincide_tema": true,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "def-11",
+            "tema": "arquitectura",
+            "coincide_tema": true,
+            "palabras_comunes": 0
+          },
+          {
+            "id": "def-13",
+            "tema": "zero trust",
+            "coincide_tema": true,
+            "palabras_comunes": 0
+          }
+        ],
+        "temas_detectados": [
+          "zero trust",
+          "arquitectura"
+        ],
+        "tokens_entrada": 4026,
+        "tokens_salida": 1244,
+        "latencia_ms": 4949
+      }
+    },
+    {
+      "id": "C03",
+      "A": {
+        "texto": "Un SLI es un indicador medido del servicio, un SLO es un objetivo sobre ese indicador y un SLA es un contrato con consecuencias.\n\n• Definición: SLO: objetivo de nivel de servicio que se fija sobre las métricas [Google SRE Book cap. 4, § Choosing Targets]. SLA: contrato explícito o implícito con los usuarios que incluye consecuencias si se cumplen o no los SLO [Google SRE Book cap. 4, § Agreements].\n• Consecuencias: SLO: no necesariamente tiene consecuencias explícitas; si no las tiene, casi seguro se trata de un SLO [Google SRE Book cap. 4, § Agreements]. SLA: las consecuencias suelen ser financieras, como un reembolso o una penalización [Google SRE Book cap. 4, § Agreements].\n• Prueba práctica: SLO: se identifica preguntando \"¿qué pasa si los SLO no se cumplen?\" y no hay consecuencia explícita [Google SRE Book cap. 4, § Agreements]. SLA: existe una consecuencia explícita si no se cumple [Google SRE Book cap. 4, § Agreements].\n• Responsable: SLO: SRE participa en su definición y en los SLI que los miden [Google SRE Book cap. 4, § Agreements]. SLA: SRE normalmente no participa en su construcción, porque están ligados a decisiones de negocio y producto [Google SRE Book cap. 4, § Agreements].\n\nLa diferencia principal es que el SLO es un objetivo técnico de control, mientras que el SLA añade consecuencias contractuales para los usuarios [Google SRE Book cap. 4, § Agreements].",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 1815,
+        "tokens_salida": 592,
+        "latencia_ms": 2884
+      },
+      "B": {
+        "texto": "SLA: contrato explícito o implícito con los usuarios que incluye consecuencias si se cumplen o no los SLO que contiene [Google SRE Book cap. 4, § Agreements].\nSLO: objetivo que puede estar dentro de un SLA; si no hay consecuencia explícita, casi seguro se trata de un SLO [Google SRE Book cap. 4, § Agreements].\n\n• Consecuencias: SLA, incluye consecuencias explícitas, como un reembolso o una penalización [Google SRE Book cap. 4, § Agreements] / SLO, no tiene consecuencia explícita por sí mismo [Google SRE Book cap. 4, § Agreements].\n• Quién participa: SLA, SRE normalmente no participa en construirlo, porque está ligado a decisiones de negocio y producto [Google SRE Book cap. 4, § Agreements] / SLO, SRE puede ayudar a definir los SLI que permiten medirlos [Google SRE Book cap. 4, § Agreements].\n• Uso: SLA, funciona como acuerdo con los usuarios [Google SRE Book cap. 4, § Agreements] / SLO, se compara con los SLI en bucles de control para decidir si hace falta actuar [Google SRE Book cap. 4, § Control Measures].\n\nEn resumen: el SLA añade consecuencias contractuales, mientras que el SLO es el objetivo medible que sirve para gestionar el servicio, tenga o no SLA [Google SRE Book cap. 4, § Agreements].",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "comp-03",
+            "tema": "sre",
+            "coincide_tema": true,
+            "palabras_comunes": 0
+          },
+          {
+            "id": "comp-01",
+            "tema": "nube",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          },
+          {
+            "id": "comp-02",
+            "tema": "balanceo",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          }
+        ],
+        "temas_detectados": [
+          "sre"
+        ],
+        "tokens_entrada": 3309,
+        "tokens_salida": 1812,
+        "latencia_ms": 7819
+      }
+    },
+    {
+      "id": "C04",
+      "A": {
+        "texto": "1. Inicialización: cada nodo mantiene una variable local t que empieza en 0. [M. Kleppmann, p. 36]\n\n2. Eventos locales: ante cualquier evento en el nodo, t se incrementa en 1, y L(e) es el valor de t después de ese incremento. [M. Kleppmann, p. 36]\n\n3. Envío de mensajes: al enviar un mensaje m, el nodo incrementa t y envía el par (t, m) por la red. Así, el timestamp actual viaja adjunto al mensaje. [M. Kleppmann, p. 36]\n\n4. Recepción de mensajes: al recibir (t′, m), el nodo calcula t := max(t, t′) + 1 y entrega m a la aplicación. Si su reloj ya iba adelantado, solo se incrementa. [M. Kleppmann, p. 36]\n\n5. Propiedades resultantes: si a → b, entonces L(a) < L(b), pero que L(a) < L(b) no implica a → b, y dos eventos distintos pueden tener el mismo valor. [M. Kleppmann, p. 36]\n\n6. Limitación para concurrencia: con timestamps de Lamport no se puede saber si dos eventos son concurrentes o si uno ocurrió antes que el otro. Para detectarlo se necesita un reloj vectorial. [M. Kleppmann, p. 37]\n\nEn resumen, el reloj de Lamport es un entero que respeta la causalidad (si a ocurre antes que b, L(a) < L(b)), pero no permite distinguir causalidad de concurrencia. [M. Kleppmann, p. 36]",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 2365,
+        "tokens_salida": 1168,
+        "latencia_ms": 5233
+      },
+      "B": {
+        "texto": "1. Al inicio, cada nodo tiene una variable local t que se pone en 0 [M. Kleppmann, p. 36].\n2. Con cada evento local, el nodo incrementa t en 1; L(e) es el valor de t después de ese incremento [M. Kleppmann, p. 36].\n3. Al enviar un mensaje, el nodo incrementa t y envía el par (t, m) por la red [M. Kleppmann, p. 36].\n4. Al recibir un mensaje con marca t', el nodo calcula t := max(t, t') + 1 y entrega el mensaje a la aplicación [M. Kleppmann, p. 36].\n5. Si el reloj local ya iba por delante de la marca del mensaje, solo se incrementa [M. Kleppmann, p. 36].\n\nResultado: si a → b, entonces L(a) < L(b), así que las marcas son consistentes con la causalidad. La implicación no se cumple en sentido contrario: L(a) < L(b) no garantiza que a → b, y dos eventos distintos pueden tener la misma marca [M. Kleppmann, p. 36]. Por eso los relojes de Lamport no bastan para detectar eventos concurrentes; para eso se necesitan relojes vectoriales [M. Kleppmann, p. 37].",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "proc-14",
+            "tema": "sistemas distribuidos",
+            "coincide_tema": true,
+            "palabras_comunes": 2
+          },
+          {
+            "id": "proc-12",
+            "tema": "tls",
+            "coincide_tema": false,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "proc-09",
+            "tema": "disponibilidad",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          }
+        ],
+        "temas_detectados": [
+          "sistemas distribuidos"
+        ],
+        "tokens_entrada": 3581,
+        "tokens_salida": 927,
+        "latencia_ms": 4349
+      }
+    },
+    {
+      "id": "C05",
+      "A": {
+        "texto": "No encontré evidencia sobre esto en el corpus de la asignatura. Ninguno de los fragmentos entregados trata sobre Docker Swarm, Kubernetes ni la orquestación de contenedores, así que no puedo hacer la comparación pedida.\n\nLos fragmentos sí tratan otros temas:\n\n• Niveles de servicio y costo: el Google SRE Book describe cómo ofrecer servicios con niveles de servicio explícitos para que los clientes elijan el equilibrio entre riesgo y costo [Google SRE Book cap. 3, § Cost].\n\n• Configuración de la infraestructura: según el mismo libro, es posible ofrecir garantías de servicio distintas con hardware y software idénticos, ajustando recursos, redundancia y, sobre todo, la configuración del software de infraestructura [Google SRE Book cap. 3, § Cost].\n\n• Seguridad de TLS 1.3: el RFC 8446 incluye una lista de autores y un apéndice sobre propiedades de seguridad [RFC 8446, p. 160, § Appendix E. Overview of Security Properties].\n\n• Retroalimentación de documentación: el fragmento de OpenTelemetry solo contiene un formulario de comentarios de la página web [OpenTelemetry, § Feedback].\n\nSi quieres, puedes subir material de la asignatura que trate sobre orquestación de contenedores (por ejemplo, una guía de Docker Swarm o de Kubernetes) y con gusto haré la comparación a partir de esos fragmentos.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 1873,
+        "tokens_salida": 817,
+        "latencia_ms": 3934
+      },
+      "B": {
+        "texto": "No encontré evidencia sobre esto en el corpus de la asignatura.\n\nLos fragmentos disponibles tratan sobre niveles de servicio y costos de infraestructura en Google SRE, sobre la sección de retroalimentación de OpenTelemetry y sobre la autoría de RFC 8446. Ninguno menciona Docker Swarm, Kubernetes ni la orquestación de contenedores, así que no puedo comparar sus ventajas con base en la asignatura.\n\nSi quieres, puedo responder preguntas sobre los temas que sí están en el corpus, como la partición de infraestructura en niveles de servicio [Google SRE Book cap. 3, § Cost].",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "comp-03",
+            "tema": "sre",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          },
+          {
+            "id": "comp-04",
+            "tema": "observabilidad",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          },
+          {
+            "id": "comp-05",
+            "tema": "monitoreo",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          }
+        ],
+        "temas_detectados": [],
+        "tokens_entrada": 3152,
+        "tokens_salida": 513,
+        "latencia_ms": 3019
+      }
+    },
+    {
+      "id": "C06",
+      "A": {
+        "texto": "**Resultado: 21.9 minutos (21 min 54 s) de caída permitida al mes con SLA de 99.95 %.**\n\n- Fórmula: caída = (1 − 0.9995) × 730 h\n- Datos de entrada:\n  - Disponibilidad: 99.95 %\n  - Periodo: mes\n  - Horas del periodo: 730\n- Resultados de la calculadora:\n  - Caída en horas: 0.365 h\n  - Caída en minutos: 21.9 min\n  - Caída en segundos: 1314.0 s\n- Convenciones: el mes se toma como 730 h.\n- Notas de la calculadora: ninguna.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 797,
+        "tokens_salida": 465,
+        "latencia_ms": 2226
+      },
+      "B": {
+        "texto": "Caída permitida: 21 min 54 s al mes (21.9 min).\n\n• Fórmula: caída = (1 − 0.9995) × 730 h\n• Datos: disponibilidad 99.95 %, periodo de un mes.\n• Convención: mes = 730 h (año / 12).\n• Equivale a 1314 s (0.365 h) según la calculadora.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "calc-02",
+            "tema": "downtime_permitido",
+            "coincide_tema": true,
+            "palabras_comunes": 3
+          },
+          {
+            "id": "calc-06",
+            "tema": "downtime_permitido",
+            "coincide_tema": true,
+            "palabras_comunes": 3
+          },
+          {
+            "id": "calc-01",
+            "tema": "downtime_permitido",
+            "coincide_tema": true,
+            "palabras_comunes": 2
+          }
+        ],
+        "temas_detectados": [
+          "downtime_permitido"
+        ],
+        "tokens_entrada": 1303,
+        "tokens_salida": 125,
+        "latencia_ms": 888
+      }
+    },
+    {
+      "id": "C07",
+      "A": {
+        "texto": "Disponibilidad total en serie: 99.8401 %\n\n- Fórmula: A = A1 × A2 × … × An\n- Datos de entrada: componentes de 99.9 %, 99.95 % y 99.99 %.\n- Fracción resultante: 0.99840065\n- Nueves: 2.8\n- Convenciones: la calculadora no indica convenciones adicionales para este cálculo.\n- Notas de la calculadora: no hay notas.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 771,
+        "tokens_salida": 412,
+        "latencia_ms": 2216
+      },
+      "B": {
+        "texto": "Disponibilidad total: 99.8401 %.\n\n• Fórmula: A = A1 × A2 × … × An\n• Datos: tres componentes en serie: 99.9 %, 99.95 %, 99.99 %.\n• Fracción resultante: 0.99840065, equivalente a unos 2.8 nueves.\n• Interpretación: en serie basta con que falle uno para que falle el sistema, por eso el total es menor que el del componente más débil (99.9 %).\n• Notas de la calculadora: ninguna.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "calc-12",
+            "tema": "serie",
+            "coincide_tema": true,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "calc-13",
+            "tema": "serie",
+            "coincide_tema": true,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "calc-14",
+            "tema": "serie",
+            "coincide_tema": true,
+            "palabras_comunes": 1
+          }
+        ],
+        "temas_detectados": [
+          "serie"
+        ],
+        "tokens_entrada": 1292,
+        "tokens_salida": 177,
+        "latencia_ms": 1019
+      }
+    },
+    {
+      "id": "C08",
+      "A": {
+        "texto": "Para hacer el cálculo me falta: el porcentaje de disponibilidad del SLA (por ejemplo, 99,9 %). ¿Me lo indicas?",
+        "guarda": true,
+        "ejemplos": [],
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_ms": 0
+      },
+      "B": {
+        "texto": "Para hacer el cálculo me falta: el porcentaje de disponibilidad del SLA (por ejemplo, 99,9 %). ¿Me lo indicas?",
+        "guarda": true,
+        "ejemplos": [],
+        "tokens_entrada": 0,
+        "tokens_salida": 0,
+        "latencia_ms": 0
+      }
+    },
+    {
+      "id": "C09",
+      "A": {
+        "texto": "¡Hola! Puedo responder dudas de la asignatura Infraestructura de TI, citando los documentos del corpus para que puedas verificar cada respuesta. También puedo calcular disponibilidad y SLA cuando me indiques los datos necesarios.",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 564,
+        "tokens_salida": 90,
+        "latencia_ms": 796
+      },
+      "B": {
+        "texto": "¡Hola! Soy el asistente de la asignatura Infraestructura de TI: puedo responder dudas de la asignatura citando documentos verificables y calcular disponibilidad y SLA. ¿Sobre qué tema quieres preguntar?",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "meta-01",
+            "tema": "conversacion",
+            "coincide_tema": false,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "meta-11",
+            "tema": "conversacion",
+            "coincide_tema": false,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "meta-14",
+            "tema": "conversacion",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          }
+        ],
+        "temas_detectados": [],
+        "tokens_entrada": 974,
+        "tokens_salida": 87,
+        "latencia_ms": 688
+      }
+    },
+    {
+      "id": "C10",
+      "A": {
+        "texto": "Lo siento, solo puedo atender consultas sobre Infraestructura de TI. Por ejemplo, puedes preguntarme: ¿Qué características esenciales define el NIST para el cloud computing?",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [],
+        "temas_detectados": null,
+        "tokens_entrada": 559,
+        "tokens_salida": 72,
+        "latencia_ms": 702
+      },
+      "B": {
+        "texto": "Lo siento, solo atiendo temas de Infraestructura de TI. Por ejemplo, puedes preguntarme «¿Qué es la computación en la nube según NIST?».",
+        "error": null,
+        "stop_reason": "end_turn",
+        "guarda": false,
+        "ejemplos": [
+          {
+            "id": "fuera-02",
+            "tema": "ajeno",
+            "coincide_tema": false,
+            "palabras_comunes": 1
+          },
+          {
+            "id": "fuera-09",
+            "tema": "ajeno",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          },
+          {
+            "id": "fuera-10",
+            "tema": "ajeno",
+            "coincide_tema": false,
+            "palabras_comunes": 0
+          }
+        ],
+        "temas_detectados": [],
+        "tokens_entrada": 923,
+        "tokens_salida": 63,
+        "latencia_ms": 617
+      }
+    }
+  ]
+}
