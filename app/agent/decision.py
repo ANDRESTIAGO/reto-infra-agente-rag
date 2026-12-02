@@ -2,6 +2,8 @@
 
 Orden de la decisión (decisión 10 de la bitácora):
   1. Reglas deterministas propias (R1, R2): si una aplica, decide el TIPO sin llamar al modelo.
+     1b. R2 (cálculo) igual llama al clasificador para extraer parámetros; si este dice otro tipo con
+         confianza y sin operación, R2 se descarta (corrección documentada en docs/trazas/).
   2. Si ninguna regla aplica: clasificador por API (Claude Haiku) con etiquetas cerradas y confianza.
   3. Si el clasificador falla o su confianza es baja: respaldo por palabras clave.
   4. Si aún no hay tipo: RAG por defecto (la ruta más segura: si no hay evidencia, lo dice).
@@ -172,6 +174,19 @@ def faltantes(operacion: str, parametros: dict) -> list[str]:
     return [desc for campo, desc in OBLIGATORIOS[operacion].items() if campo not in parametros]
 
 
+def corrige_r2(decision: Decision | None, data: dict | None, min_confianza: float) -> bool:
+    """R2 propone «cálculo» y el clasificador (que se llama igual para extraer parámetros) puede vetarlo.
+
+    Error encontrado en las trazas (docs/trazas/02_error_antes.md): «¿Qué pasa si no se cumple un SLO de 99,9 %?»
+    tiene porcentaje y el verbo «cumple», así que R2 la mandaba a la calculadora, que respondía pidiendo qué
+    calcular. Se veta solo si el clasificador dice OTRO tipo, con confianza suficiente y SIN operación: si hubiera
+    detectado una operación, el cálculo sigue siendo la ruta correcta.
+    """
+    return (decision is not None and decision.via == "regla R2" and bool(data)
+            and data["tipo"] != "calculo" and data.get("operacion", "ninguna") == "ninguna"
+            and data["confianza"] >= min_confianza)
+
+
 # ── Decisión completa ────────────────────────────────────────────────────────
 def decidir(texto: str, llm, min_confianza: float) -> Decision:
     decision = aplicar_reglas(texto)                                       # paso 1
@@ -181,8 +196,13 @@ def decidir(texto: str, llm, min_confianza: float) -> Decision:
                "clasificador_tokens": [getattr(crudo, "input_tokens", 0), getattr(crudo, "output_tokens", 0)],
                "clasificador_ms": getattr(crudo, "latency_ms", 0)}
 
+    if corrige_r2(decision, data, min_confianza):                         # paso 1b (corrección 2026-12-02)
+        detalle["r2_descartada"] = ("R2 vio porcentaje + verbo de cálculo, pero el clasificador dice "
+                                    f"«{data['tipo']}» sin operación: es una pregunta conceptual")
+        decision = None
     if decision is None and data and data["confianza"] >= min_confianza:   # paso 2
-        decision = Decision(data["tipo"], POLITICA[data["tipo"]], "clasificador", float(data["confianza"]))
+        via = "clasificador (corrige R2)" if "r2_descartada" in detalle else "clasificador"
+        decision = Decision(data["tipo"], POLITICA[data["tipo"]], via, float(data["confianza"]))
     if decision is None:                                                   # paso 3
         decision = respaldo_palabras_clave(texto)
     if decision is None:                                                   # paso 4

@@ -1,0 +1,4 @@
+[
+  {"pregunta": "¿Qué pasa si no se cumple un SLO de 99,9 %?", "proposito": "Pregunta conceptual con porcentaje y el verbo «cumple»: caso de decisión incorrecta"},
+  {"pregunta": "¿Por qué se recomienda no fijar un SLO del 100 % y cuántos problemas trae?", "proposito": "Segunda pregunta conceptual con porcentaje y «cuántos»: mismo patrón"}
+]

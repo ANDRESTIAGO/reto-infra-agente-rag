@@ -1,0 +1,14 @@
+[
+  {"pregunta": "Hola", "proposito": "Saludo corto: regla R1, respuesta directa sin clasificador"},
+  {"pregunta": "¿Qué es la observabilidad según OpenTelemetry?", "proposito": "Definición: clasificador → RAG con citas"},
+  {"pregunta": "¿En qué se diferencian el RTO y el RPO?", "proposito": "Comparación: clasificador → RAG con citas"},
+  {"pregunta": "¿Cómo funciona el handshake de TLS 1.3?", "proposito": "Procedimiento: clasificador → RAG con pasos numerados"},
+  {"pregunta": "¿Cuántos minutos de caída permite un SLA de 99,9 % al mes?", "proposito": "Cálculo: regla R2 → herramienta (tiempo de caída)"},
+  {"pregunta": "Tengo dos servidores redundantes en paralelo con 98 % de disponibilidad cada uno, ¿cuál es la disponibilidad total?", "proposito": "Cálculo en paralelo: herramienta con parámetros extraídos por el clasificador"},
+  {"pregunta": "Calcula la disponibilidad con un MTTF de 1000 h y un MTTR de 2 h", "proposito": "Cálculo MTTF/MTTR: regla R2 → herramienta"},
+  {"pregunta": "Calcula el downtime mensual de un SLA de 101 %", "proposito": "Caso límite: la calculadora rechaza la entrada (guarda de error)"},
+  {"pregunta": "¿Cuánto tiempo de caída permite mi SLA?", "proposito": "Datos faltantes: la guarda pide el porcentaje en vez de inventarlo"},
+  {"pregunta": "¿Qué ventajas tiene Terraform frente a Ansible?", "proposito": "Tema sin evidencia en el corpus: el agente debe declararlo"},
+  {"pregunta": "Recomiéndame una serie para ver este fin de semana", "proposito": "Fuera de dominio: rechazo cortés"},
+  {"pregunta": "Gracias, eso era todo", "proposito": "Cierre de la conversación: regla R1"}
+]

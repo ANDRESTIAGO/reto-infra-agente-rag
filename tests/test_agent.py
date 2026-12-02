@@ -144,3 +144,21 @@ def test_calculo_elige_ejemplos_de_la_misma_operacion():
     assert r.traza.herramienta["operacion"] == "serie" and r.traza.herramienta["salida"]["ok"]
     assert r.traza.fewshot["temas_detectados"] == ["serie"]
     assert all(e["tema"] == "serie" and e["coincide_tema"] for e in r.traza.fewshot["ejemplos"])
+
+
+# ── Corrección de R2 (decisión incorrecta documentada en docs/trazas/) ───────
+def test_r2_se_descarta_si_el_clasificador_dice_que_es_conceptual():
+    llm = FakeLLM(clasif("definicion", confianza=0.8))
+    r = correr("¿Qué pasa si no se cumple un SLO de 99,9 %?", llm)
+    assert r.traza.decision["via"] == "clasificador (corrige R2)"
+    assert r.traza.decision["accion"] == "RAG" and "r2_descartada" in r.traza.decision
+    assert r.traza.herramienta is None
+
+
+def test_r2_se_mantiene_si_el_clasificador_ve_una_operacion_o_duda():
+    # el clasificador se equivoca de tipo pero sí ve una operación: manda la herramienta
+    llm = FakeLLM(clasif("definicion", 0.9, operacion="downtime_permitido", disponibilidad="99,9 %", periodo="mes"))
+    assert correr("¿Cuántos minutos de caída permite 99,9 % al mes?", llm).traza.decision["via"] == "regla R2"
+    # confianza baja: no basta para vetar la regla
+    llm = FakeLLM(clasif("definicion", 0.3))
+    assert correr("¿Qué pasa si no se cumple un SLO de 99,9 %?", llm).traza.decision["via"] == "regla R2"

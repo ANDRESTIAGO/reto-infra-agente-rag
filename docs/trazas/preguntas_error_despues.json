@@ -1,0 +1,5 @@
+[
+  {"pregunta": "¿Qué pasa si no se cumple un SLO de 99,9 %?", "proposito": "Misma pregunta del error, con la corrección 1b: debe ir al RAG"},
+  {"pregunta": "¿Por qué se recomienda no fijar un SLO del 100 % y cuántos problemas trae?", "proposito": "Segunda pregunta del mismo patrón, con la corrección"},
+  {"pregunta": "¿Cuántos minutos de caída permite un SLA de 99,9 % al mes?", "proposito": "Control de regresión: un cálculo real debe seguir yendo a la herramienta por R2"}
+]
