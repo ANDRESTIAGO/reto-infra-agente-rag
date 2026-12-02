@@ -9,7 +9,7 @@ En cada consulta **clasifica la pregunta** con una lógica propia y decide si:
 
 La redacción usa **few-shot dinámico** (Ruta 2): según el tipo de pregunta se seleccionan ejemplos resueltos de un banco versionado y se incluyen en el prompt.
 
-> **Estado:** en construcción (fase F0 — prerrequisitos y repositorio).
+> **Estado:** en construcción (fase F7 — banco de ejemplos). Bot desplegado en AWS Lightsail desde el 2026-12-01.
 
 ## Arquitectura (resumen)
 
@@ -95,7 +95,7 @@ lanza excepciones. Pruebas: `pytest tests/test_sla.py` (valores verificados cont
 4. **Tabla de política**: definición/comparación/procedimiento → RAG · cálculo → herramienta ·
    saludo → directa · fuera de dominio → rechazo.
 5. **Guardas**: sin evidencia (umbral 0,76) → respuesta fija; datos de cálculo faltantes → se piden; nunca se inventan.
-6. **Redacción** (`generator.py`, `prompts.py`): instrucciones del tipo + ejemplos del banco (few-shot, F7–F8) +
+6. **Redacción** (`generator.py`, `prompts.py`): instrucciones del tipo + 3 ejemplos del banco del mismo tipo (few-shot) +
    fragmentos con su etiqueta de cita o resultado de la calculadora.
 7. **Trazas** (`app/tracing/trace.py`): una línea JSONL por consulta en `traces/` (ignorado por Git).
 
@@ -115,11 +115,53 @@ commit `7ba9ad3` con el tag **`eval-freeze-v1`**. Huellas SHA-256 del contenido 
 
 Verificación: `python scripts/freeze_hashes.py --check` (calcula las huellas desde git, no desde la copia local).
 
-**Paso 2 — Banco de ejemplos (fase F7, pendiente).** Se escribirá después, sin pasar las preguntas de evaluación a
-ningún LLM, y se verificará con un script anti-fuga (coincidencia exacta normalizada, trigramas y similitud de
-embeddings) más revisión manual de los casos más parecidos.
+**Paso 2 — Banco de ejemplos (fase F7, 2026-12-02).** Se escribió después del congelamiento, sin pasar las preguntas
+de evaluación como entrada, y se verificó con `scripts/check_bank.py` (coincidencia exacta normalizada, trigramas de
+palabras y similitud de embeddings e5) más revisión manual de los pares más parecidos. Detalle en la sección
+[Banco de ejemplos](#banco-de-ejemplos-few-shot-dinámico).
 
 Las preguntas de `eval/dev/` solo se usaron para calibrar el umbral de relevancia y no forman parte de la evaluación.
+
+## Banco de ejemplos (few-shot dinámico)
+
+`data/bank/` — **120 ejemplos propios, versionados y organizados por tipo de pregunta** (un archivo por tipo,
+20 por tipo): `definicion.jsonl`, `comparacion.jsonl`, `procedimiento.jsonl`, `calculo.jsonl`,
+`saludo_meta.jsonl` y `fuera_dominio.jsonl`. Cada línea es un ejemplo:
+
+```json
+{"id": "def-04", "tipo": "definicion", "tema": "sre", "pregunta": "…", "respuesta": "…",
+ "fuentes": ["sre-ch04|§ Service Level Objectives > Indicators|0"]}
+```
+
+- **RAG** (definición, comparación, procedimiento): la respuesta modelo se redactó a partir de **fragmentos reales del
+  corpus**; `fuentes` lista sus `chunk_id` y cada cita `[Fuente, ubicación]` es la etiqueta exacta que el agente genera
+  para ese fragmento. Los ejemplos muestran el formato de cada tipo (definición + viñetas, «Aspecto: A / B», pasos
+  numerados), una cita por afirmación y qué hacer si los fragmentos no cubren parte de la pregunta (`def-14`).
+- **Cálculo**: la respuesta reproduce exactamente la salida de la calculadora propia para los parámetros del campo
+  `calculo` (resultado, fórmula, convención del periodo y notas solo si existen).
+- **Saludo / meta** y **fuera de dominio**: respuestas cortas sin citas; las de fuera de dominio sugieren una
+  pregunta válida.
+- El banco cita 17 de las 20 fuentes del corpus (no cita FinOps ni las falacias de la computación distribuida: sus ejemplos se reemplazaron en la revisión anti-fuga).
+
+**Cómo se construyó (declaración).** Los ejemplos los redactó el asistente de IA (Claude) por indicación del
+estudiante, a partir de fragmentos del corpus, y el estudiante los revisó y aprobó. El mismo asistente había
+redactado el borrador del conjunto de evaluación el 2026-11-30, revisado y congelado por el estudiante; por eso la
+separación **no se apoya en la memoria de quien redacta, sino en una verificación objetiva**:
+
+1. `python scripts/check_bank.py` comprueba formato, que cada cita exista en el corpus, que los cálculos coincidan con
+   la calculadora y la fuga contra las 30 preguntas congeladas (exacta, trigramas, embeddings y **mismos números**). Por defecto solo muestra ids y puntajes, sin el texto
+   de la evaluación.
+2. En la primera pasada marcó 15 ejemplos (18 pares; uno era idéntico a una pregunta evaluada); otros 3 cercanos al
+   umbral se cambiaron por precaución. Los 18 se **cambiaron de tema** o de datos, no solo de redacción, para no dejar
+   paráfrasis.
+3. **Revisión manual** (`python scripts/check_bank.py --mostrar`, ejecutada por el estudiante): mostró que `calc-12`
+   pedía el mismo cálculo en serie que una pregunta de comparación (mismos tres porcentajes, otro orden), algo que
+   los embeddings no marcaban. Se añadió la regla «mismos números», que encontró además `calc-02`; ambos se cambiaron,
+   y también dos ejemplos de balanceo por DNS cercanos a una pregunta evaluada (21 ejemplos reemplazados en total).
+4. Resultado final: 0 coincidencias exactas, 0 pares con los mismos números, trigramas máx. 0,167 (umbral 0,30),
+   coseno máx. 0,9185 (umbral 0,92); los pares más parecidos son cálculos con otros números.
+
+Pruebas: `pytest tests/test_bank.py`.
 
 ## Seguridad
 
