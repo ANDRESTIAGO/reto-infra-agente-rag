@@ -66,16 +66,33 @@ reto-infra-agente-rag-qdrant-1   qdrant/qdrant:v1.20.2      "./entrypoint.sh"   
 | Criterio de comparación declarado antes de medir | [`eval/README.md`](../eval/README.md) (tag `eval-freeze-v1`) y [`PROTOCOLO.md`](../eval/results/comparacion/PROTOCOLO.md) |
 | Tabla de las 10 preguntas con banco y sin banco | [`RESULTADOS.md`](../eval/results/comparacion/RESULTADOS.md) |
 
-## 6. Capturas a guardar en `docs/evidencia/`
+## 6. Capturas (2026-12-02, bot en el VPS con el commit `28ca0b0`)
 
-Las capturas existen (se compartieron durante el desarrollo) pero aún no están en el repositorio. Guardarlas con
-estos nombres:
+Tomadas por el estudiante entre las 17:19 y las 17:22 (hora de Colombia). En las de AWS se taparon el nombre y el
+número de la cuenta y las direcciones IP; las de Telegram no muestran datos personales.
 
-| Archivo | Contenido |
+| Archivo | Qué demuestra |
 |---|---|
-| `telegram_typing.png` | «escribiendo…» / «typing» bajo el nombre del bot |
-| `telegram_rag.png` | una respuesta con citas |
-| `telegram_calculo.png` | un cálculo de disponibilidad |
-| `telegram_rechazo.png` | una pregunta fuera de dominio |
-| `vps_compose_ps.png` | consola de Lightsail con `docker compose ps` |
-| `lightsail_instancia.png` | la instancia en la consola de AWS (plan y región) |
+| [`telegram_typing.png`](evidencia/telegram_typing.png) | Indicador de progreso: «••• typing» bajo el nombre del bot mientras procesa «¿Qué es el modelo de confianza cero según NIST?». Arriba, la respuesta corregida a la pregunta del SLO (17:19). |
+| [`telegram_rag.png`](evidencia/telegram_rag.png) | RAG: definición de confianza cero con 6 citas a NIST SP 800-207 (p. 4, 10 y 11). |
+| [`telegram_calculo.png`](evidencia/telegram_calculo.png) | Herramienta: 99,9 % al mes → **43 min 48 s**, con fórmula, mes = 730 h, equivalencias y nueves. |
+| [`telegram_rechazo_y_correccion_r2.png`](evidencia/telegram_rechazo_y_correccion_r2.png) | Rechazo fuera de dominio (mundial de fútbol) con sugerencia de pregunta válida, y la **decisión corregida**: «¿Qué pasa si no se cumple un SLO de 99,9 %?» ahora va al RAG y responde con citas del SRE Book (antes pedía «qué quieres calcular», ver [`docs/trazas/`](trazas/README.md)). |
+| [`vps_compose_ps.png`](evidencia/vps_compose_ps.png) | Consola SSH de Lightsail: reconstrucción de la imagen, `28ca0b0`, `agente` y `qdrant` en *Up*, Qdrant solo en `127.0.0.1`. |
+| [`lightsail_instancia.png`](evidencia/lightsail_instancia.png) | Instancia `agente-infra-ti`: Ubuntu, 4 GB RAM, 2 vCPU, 80 GB SSD, Virginia (us-east-1a), *Running*, chequeos de sistema e instancia *Passed*. |
+
+![Indicador «typing»](evidencia/telegram_typing.png)
+![Respuesta RAG con citas](evidencia/telegram_rag.png)
+![Cálculo de disponibilidad](evidencia/telegram_calculo.png)
+![Rechazo y decisión corregida](evidencia/telegram_rechazo_y_correccion_r2.png)
+![VPS: docker compose ps](evidencia/vps_compose_ps.png)
+![Instancia en Lightsail](evidencia/lightsail_instancia.png)
+
+**Observaciones de las capturas** (no cambian el cumplimiento):
+
+- `telegram_rag.png` muestra «(\*zero trust\*, ZT)»: el modelo usó cursiva de Markdown con un asterisco y el bot no
+  la convierte al HTML de Telegram. Es un defecto de formato menor.
+- La pregunta corregida se respondió dos veces (17:19 y 17:22) con redacciones distintas pero la misma ruta (RAG) y
+  las mismas fuentes: la decisión es estable aunque el texto varíe.
+- La consola de Lightsail recomienda actualizaciones de seguridad del sistema (el aviso de PHP no aplica: la imagen
+  no usa PHP). Se puede aplicar `sudo apt update && sudo apt upgrade -y` antes de la sustentación, sin pasar a otra
+  versión de Ubuntu.
