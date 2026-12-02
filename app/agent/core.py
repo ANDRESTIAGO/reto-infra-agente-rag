@@ -9,6 +9,7 @@
 Uso de prueba:
     python -m app.agent.core "¿Qué es un SLO?"
 """
+import logging
 import sys
 import time
 from dataclasses import dataclass
@@ -19,6 +20,8 @@ from app.agent.decision import decidir, faltantes
 from app.agent.generator import etiqueta_cita, generar
 from app.tools import sla
 from app.tracing.trace import Traza, hash_chat
+
+log = logging.getLogger("agente")
 
 
 @dataclass
@@ -89,7 +92,12 @@ def responder(pregunta: str, chat_id=None, llm=None, recuperar=None, fewshot_mod
     traza.respuesta = texto
     traza.latencia_total_ms = int((time.perf_counter() - inicio) * 1000)
     if guardar_traza:
-        traza.guardar()
+        try:
+            traza.guardar()
+        except OSError as exc:
+            # Si el disco o los permisos fallan, el usuario igual recibe su respuesta;
+            # el fallo queda en el registro del proceso para corregirlo.
+            log.error("No se pudo guardar la traza %s: %s", traza.trace_id, exc)
     return Respuesta(texto, traza)
 
 

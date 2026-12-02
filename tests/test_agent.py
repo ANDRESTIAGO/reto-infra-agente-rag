@@ -110,3 +110,17 @@ def test_confianza_baja_y_sin_pistas_va_a_rag_por_defecto():
 def test_error_del_modelo_al_redactar_da_mensaje_claro():
     r = correr("Hola", FakeLLM(falla=True))
     assert "problema técnico" in r.texto
+
+
+# ── Robustez del registro ────────────────────────────────────────────────────
+def test_fallo_al_guardar_traza_no_bloquea_la_respuesta(monkeypatch, caplog):
+    """Caso real del VPS: carpeta traces/ creada por Docker como root → PermissionError."""
+    def sin_permiso(self):
+        raise PermissionError(13, "Permission denied", "/app/traces/trazas.jsonl")
+
+    monkeypatch.setattr(core.Traza, "guardar", sin_permiso)
+    llm = FakeLLM(clasif("definicion"))
+    r = core.responder("¿Qué es la elasticidad rápida?", llm=llm, recuperar=lambda q: [FakeHit(0.85)],
+                       fewshot_mode="off", guardar_traza=True)
+    assert r.texto.startswith("respuesta redactada")
+    assert "No se pudo guardar la traza" in caplog.text
