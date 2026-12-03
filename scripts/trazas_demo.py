@@ -1,4 +1,4 @@
-"""Genera trazas de demostración versionadas (entregable: ≥ 10 conversaciones con la decisión del agente).
+"""Genera las trazas de demostración versionadas en docs/trazas/ (decisión del agente en cada conversación).
 
 Ejecuta el ciclo real del agente (decisión, RAG/herramienta, few-shot, Claude Haiku) para una lista de preguntas y
 guarda cada traza completa en docs/trazas/<nombre>.jsonl, más un resumen legible en docs/trazas/<nombre>.md.

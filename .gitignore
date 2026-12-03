@@ -23,7 +23,7 @@ data/index/
 models_cache/
 
 # Trazas crudas (pueden contener mensajes de usuarios).
-# Las trazas del entregable se exportan anonimizadas a docs/.
+# Las trazas de demostración versionadas están en docs/trazas/
 traces/*.jsonl
 
 # ── Editor / sistema operativo ───────────────────────────────

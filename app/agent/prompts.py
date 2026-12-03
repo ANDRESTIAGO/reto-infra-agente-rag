@@ -1,7 +1,7 @@
 """Prompts del generador: sistema fijo + instrucciones especializadas por tipo de pregunta.
 
 El prompt de sistema es IDÉNTICO en todas las versiones comparadas (con y sin banco de ejemplos);
-solo cambia el bloque de ejemplos (few-shot dinámico, fase F8).
+solo cambia el bloque de ejemplos (few-shot dinámico).
 """
 
 SISTEMA = """Eres el asistente de la asignatura Infraestructura de TI y respondes por Telegram, en español.

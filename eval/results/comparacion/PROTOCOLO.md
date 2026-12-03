@@ -9,7 +9,7 @@
 | Versión | Bloque de ejemplos | Todo lo demás |
 |---|---|---|
 | **A** | ninguno (`FEWSHOT_MODE=off`) | igual |
-| **B** | 3 ejemplos del banco elegidos por clasificación: tipo + tema (`FEWSHOT_MODE=classification`, decisión 17) | igual |
+| **B** | 3 ejemplos del banco elegidos por clasificación: tipo + tema (`FEWSHOT_MODE=classification`) | igual |
 
 La versión C (selección por similitud) es opcional y no forma parte de esta medición.
 

@@ -118,5 +118,5 @@ flowchart LR
 
 - El VPS solo necesita **conexiones salientes**: no hay puertos de la aplicación abiertos a internet.
 - `restart: unless-stopped`: los contenedores vuelven solos tras un reinicio del servidor (probado el 2026-12-01).
-- Actualizar: `git pull && docker compose up -d --build` (ver [OPERACION.md](../OPERACION.md)).
+- Actualizar: `git pull && docker compose up -d --build` (ver [Despliegue en el VPS](../README.md#despliegue-en-el-vps)).
 - El índice vive en el volumen `qdrant_storage` y sobrevive a la reconstrucción de la imagen.

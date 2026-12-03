@@ -1,7 +1,7 @@
 # Trazas de decisión del agente
 
-Entregable: **trazas de al menos 10 conversaciones que muestren la decisión del agente, incluida una con una decisión
-incorrecta y su corrección.** Aquí hay **17 conversaciones** (12 + 2 + 3), generadas el 2026-12-02 con el ciclo real
+Trazas de **17 conversaciones** que muestran la decisión del agente, incluida una **decisión incorrecta y su
+corrección** (12 + 2 + 3 en tres archivos), generadas el 2026-12-02 con el ciclo real
 del agente (`app.agent.core.responder`: reglas, clasificador Claude Haiku 5.5, Qdrant, calculadora, few-shot tipo +
 tema y generador). El bot de Telegram llama a la misma función, así que la traza es idéntica a la de producción.
 

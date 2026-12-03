@@ -1,6 +1,6 @@
 """Selección de ejemplos del banco (few-shot dinámico).
 
-Criterio por defecto (requisito de la Ruta 2): POR CLASIFICACIÓN (decisión 17: tipo + tema).
+Criterio por defecto: POR CLASIFICACIÓN (tipo + tema).
 
     1. TIPO   -> solo se consideran los ejemplos del tipo que decidió la lógica de decisión
                  (definicion, comparacion, procedimiento, calculo, saludo_meta, fuera_dominio).
@@ -122,7 +122,7 @@ def seleccionar_con_detalle(tipo: str, pregunta: str, modo: str = config.FEWSHOT
     if modo == "off":
         return [], {"criterio": "sin ejemplos"}
     if modo != "classification":
-        return [], {"criterio": f"modo «{modo}» no implementado"}   # "similarity" se implementa en F8 (opcional)
+        return [], {"criterio": f"modo «{modo}» no implementado"}
 
     candidatos = cargar_banco().get(tipo, [])                                    # 1. TIPO
     if tipo == "calculo":

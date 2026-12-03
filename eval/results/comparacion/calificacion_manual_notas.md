@@ -2,8 +2,7 @@
 
 > Escritas **antes de abrir** `clave_NO_ABRIR.json`, sobre `hoja_a_ciegas.md` (respuestas X / Y).
 
-**Quién calificó.** El 2026-12-02 el estudiante delegó el cierre de la fase («Haz lo que tengas que hacer para
-terminar esto»). Por eso calificó **el asistente (Claude)**, que generó las respuestas por script sin leerlas y no
+**Quién calificó.** El 2026-12-02 el estudiante delegó esta calificación en **el asistente de IA (Claude)**, que generó las respuestas por script sin leerlas y no
 abrió la clave hasta terminar esta planilla. Es una calificación a ciegas respecto de la versión (A/B), pero no
 independiente del autor del sistema: el estudiante puede revisarla, cambiar `calificacion_manual.csv` y volver a
 ejecutar `python -m eval.compare_fewshot tabla`.

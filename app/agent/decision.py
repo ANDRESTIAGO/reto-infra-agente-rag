@@ -1,6 +1,6 @@
 """Lógica de decisión del agente — escrita desde cero (sin agentes prefabricados).
 
-Orden de la decisión (decisión 10 de la bitácora):
+Orden de la decisión:
   1. Reglas deterministas propias (R1, R2): si una aplica, decide el TIPO sin llamar al modelo.
      1b. R2 (cálculo) igual llama al clasificador para extraer parámetros; si este dice otro tipo con
          confianza y sin operación, R2 se descarta (corrección documentada en docs/trazas/).

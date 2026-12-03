@@ -1,6 +1,6 @@
 # Evidencias
 
-Índice de las evidencias que pide el documento del reto, con dónde verificar cada una. Las capturas de pantalla van
+Índice de las evidencias del proyecto y dónde verificar cada una. Las capturas de pantalla van
 en [`docs/evidencia/`](evidencia/) (ver la lista al final).
 
 ## 1. Uso del RAG
@@ -32,7 +32,7 @@ en [`docs/evidencia/`](evidencia/) (ver la lista al final).
 - Pruebas contra el VPS (2026-12-01, 23:15–23:22): RAG sobre confianza cero con citas de NIST SP 800-207
   (traza `03feb1577312`), paralelo 2 × 99,5 % = 99,9975 % (traza `7a9cb9fcc526`), rechazo fuera de dominio
   (traza `5c95f2162a57`) y `/start` respondido tras reiniciar el servidor.
-- Prueba local del 2026-11-30 (fase F5): definición con citas del SRE Book, cálculo de 99,9 % al mes = 43 min 48 s y
+- Prueba local del 2026-11-30: definición con citas del SRE Book, cálculo de 99,9 % al mes = 43 min 48 s y
   rechazo de una pregunta de fútbol.
 
 ## 4. Despliegue en el VPS
@@ -45,17 +45,7 @@ en [`docs/evidencia/`](evidencia/) (ver la lista al final).
 | Índice | 1 334 fragmentos (igual que en el equipo local) |
 | Reinicio | `sudo reboot` → `agente` y `qdrant` volvieron solos (*Up 6 minutes*), `/start` respondido sin intervención |
 | Incidente corregido | `traces/` con dueño `root` bloqueaba respuestas en Linux → commit `c354858` (la traza ya no bloquea la respuesta) |
-| Versión actual | ver la salida de abajo |
-
-Salida en el VPS del 2026-12-02, tras desplegar el selector tipo + tema (`git pull && docker compose up -d --build`):
-
-```text
-ubuntu@ip-172-26-15-41:~/reto-infra-agente-rag$ git log --oneline -1 && docker compose ps
-a344ecc (HEAD -> main, origin/main, origin/HEAD) feat(fewshot): selección por clasificación tipo + tema (decisión 17)
-NAME                             IMAGE                      COMMAND                  SERVICE   CREATED         STATUS         PORTS
-reto-infra-agente-rag-agente-1   reto-infra-agente:latest   "python -m app.bot.t…"   agente    7 seconds ago   Up 4 seconds
-reto-infra-agente-rag-qdrant-1   qdrant/qdrant:v1.20.2      "./entrypoint.sh"        qdrant    14 hours ago    Up 13 hours    127.0.0.1:6333->6333/tcp, 6334/tcp
-```
+| Versión desplegada | `28ca0b0` (captura `vps_compose_ps.png`, sección 6) |
 
 ## 5. Few-shot dinámico y comparación
 
@@ -87,7 +77,7 @@ número de la cuenta y las direcciones IP; las de Telegram no muestran datos per
 ![VPS: docker compose ps](evidencia/vps_compose_ps.png)
 ![Instancia en Lightsail](evidencia/lightsail_instancia.png)
 
-**Observaciones de las capturas** (no cambian el cumplimiento):
+**Observaciones de las capturas:**
 
 - `telegram_rag.png` muestra «(\*zero trust\*, ZT)»: el modelo usó cursiva de Markdown con un asterisco y el bot no
   la convierte al HTML de Telegram. Es un defecto de formato menor.

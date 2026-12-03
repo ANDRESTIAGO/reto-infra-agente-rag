@@ -1,4 +1,4 @@
-"""Selector few-shot por clasificación (decisión 17: tipo + tema). No usa la API ni el corpus."""
+"""Selector few-shot por clasificación (tipo + tema). No usa la API ni el corpus."""
 from app import config
 from app.agent import fewshot
 
